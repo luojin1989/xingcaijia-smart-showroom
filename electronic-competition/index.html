@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="行采家电子竞采，为政企单位提供全流程电子化竞争性采购服务。在项目大厅发现采购项目，了解采购方式及操作流程。">
+  <title>电子竞采 · 行采家</title>
+  <link rel="icon" href="../service-choice/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portal.css?v=20261206">
+  <link rel="stylesheet" href="hall.css?v=official-1206">
+<link rel="stylesheet" href="../service-detail-shared.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-pages.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-mobile.css?v=2"></head>
+<body class="service-detail-page" data-detail="competition">
+  <div class="utility-bar"><div class="wrap utility-inner"><a href="../#electronic-competition">← 返回行采家智能展厅</a><div><a href="https://www.gec123.com/login-app/login" target="_blank" rel="noopener">请登录</a><span>或</span><a href="https://www.gec123.com/login-app/register" target="_blank" rel="noopener">注册</a><i></i><a href="https://www.gec123.com/backstage" target="_blank" rel="noopener">我的中心</a><a href="#guide" data-home-anchor>帮助中心</a></div></div></div>
+  <header class="site-header">
+    <div class="wrap brand-row"><a class="brand" href="#/home" aria-label="行采家 电子竞采专区首页"><img src="../assets/logo.svg" alt="行采家"><span>电子竞采</span></a><form class="header-search" id="header-search" role="search" aria-label="搜索采购项目"><input name="keyword" aria-label="项目名称或项目编号" placeholder="搜索项目名称、项目编号"><button type="submit"><span data-icon="search"></span>搜索</button></form><a class="publish-link" href="https://www.gec123.com/xcjenquiry-manage/procurement-type-choose" target="_blank" rel="noopener">＋ 发起电子竞采</a></div>
+    <nav class="wrap portal-nav" aria-label="专区导航"><a href="#/home" data-route="home">专区首页</a><a href="#/projects" data-route="projects">项目大厅</a><a href="#guide" data-home-anchor>操作指引</a><a href="#support" data-home-anchor>服务支持</a><a class="official-link" href="https://www.gec123.com/xe/" target="_blank" rel="noopener">行采家官方平台 ↗</a></nav>
+  </header>
+  <main>
+    <div id="portal-home"></div>
+    <div id="portal-hall" hidden>
+      <div class="wrap xe-hall" id="enquiries">
+        <h1 class="sr-only">项目大厅</h1>
+        <button class="xe-filter-toggle" id="xe-filter-toggle" type="button" aria-expanded="false" aria-controls="xe-filter-panel">项目筛选与排序<span aria-hidden="true"></span></button>
+        <div class="xe-filter-panel" id="xe-filter-panel">
+        <section class="xe-filters" id="xe-filters" aria-label="项目筛选"></section>
+        <section class="xe-search-panel" aria-label="项目搜索与排序">
+          <div class="xe-project-total"><p>已发布项目</p><strong id="xe-total" aria-live="polite">—</strong></div>
+          <div class="xe-search-fields">
+            <div class="xe-search-top"><label class="sr-only" for="xe-buyer">采购人（需求单位）</label><input id="xe-buyer" placeholder="采购人(需求单位)" autocomplete="off"><div class="xe-budget-range"><label class="sr-only" for="xe-budget-min">限价最小值</label><input id="xe-budget-min" type="number" min="0" max="99999999999" step="any" placeholder="限价(最小值)"><span>－</span><label class="sr-only" for="xe-budget-max">限价最大值</label><input id="xe-budget-max" type="number" min="0" max="99999999999" step="any" placeholder="限价(最大值)"><span id="xe-limit-unit"></span></div><div class="xe-sort" aria-label="项目排序"><button type="button" data-xe-sort="" aria-pressed="true">默认</button><button type="button" data-xe-sort="budget" aria-pressed="false">限价 <span class="xe-sort-arrow">↑</span></button><button type="button" data-xe-sort="bid" aria-pressed="false">投标（报价）截止时间 <span class="xe-sort-arrow">↑</span></button><button type="button" data-xe-sort="iat" aria-pressed="false">项目发布时间 <span class="xe-sort-arrow">↑</span></button></div></div>
+            <div class="xe-search-dates"><div class="xe-date-range"><span>投标（报价）截止日期</span><label class="xe-date-input"><input type="date" id="xe-bid-min" aria-label="投标报价截止开始日期"><span>开始日期</span></label><span class="xe-date-separator">－</span><label class="xe-date-input"><input type="date" id="xe-bid-max" aria-label="投标报价截止结束日期"><span>结束日期</span></label></div><div class="xe-date-range"><span>项目发布日期</span><label class="xe-date-input"><input type="date" id="xe-publish-min" aria-label="项目发布开始日期"><span>开始日期</span></label><span class="xe-date-separator">－</span><label class="xe-date-input"><input type="date" id="xe-publish-max" aria-label="项目发布结束日期"><span>结束日期</span></label></div></div>
+            <p id="xe-validation" role="status" hidden></p>
+          </div>
+        </section>
+        </div>
+        <div id="xe-keyword" class="xe-keyword" hidden></div>
+        <p id="xe-load-status" class="sr-only" role="status"></p>
+        <div class="xe-project-grid" id="xe-projects" aria-busy="false"></div>
+        <nav class="xe-pagination" id="xe-pagination" aria-label="项目列表分页"></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><img src="../assets/logo.svg" alt="行采家"><p>让每一次采购更阳光、更高效、更智能</p><a href="../#electronic-competition">返回智能展厅 ↑</a></div></footer>
+  <script src="../competition.js?v=20261206"></script><script src="content.js?v=20261206"></script><script src="project-hall.js?v=h5-details"></script><script src="portal.js?v=official-1206"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+.asset-rental-overview { background:#fff; }
+.asset-rental-hero { background:linear-gradient(105deg,#fffaf6 30%,#ffede3); }
+.asset-rental-art { display:block; width:100%; height:270px; object-fit:contain; }
+.asset-rental-overview > .competition-section { margin:0; padding:28px 32px; }
+.asset-rental-projects { background:#f7f9fc; }
+.asset-rental-project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.asset-rental-project-card { display:grid!important; grid-template-rows:48px 24px 96px 60px; row-gap:12px; }
+.asset-rental-project-card h4 { margin:0; }
+.asset-rental-project-org { display:flex; align-items:center; gap:8px; min-width:0; margin:0; color:#8a909c; font-size:12px; overflow:hidden; white-space:nowrap; }
+.asset-rental-org-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.asset-rental-lot { flex:none; margin-left:auto; background:#f7f4f0; color:#a08a78; border-radius:3px; padding:2px 5px; font-size:10px; }
+.asset-rental-project-card .competition-key { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:54px 36px; gap:6px 10px; margin:0; }
+.asset-rental-project-card .asset-rental-total-price { grid-column:1; grid-row:1; }
+.asset-rental-project-card .asset-rental-unit-price { grid-column:1/-1; grid-row:2; }
+.asset-rental-project-card .asset-rental-unit-price.is-empty { visibility:hidden; }
+.asset-rental-project-card .competition-deadline { grid-column:2; grid-row:1; }
+.asset-rental-project-card .asset-rental-unit-price dt,
+.asset-rental-project-card .asset-rental-unit-price dd { display:inline; margin:0; line-height:24px; }
+.asset-rental-project-card .asset-rental-unit-price dt { margin-right:8px; }
+.asset-rental-project-card .competition-budget { font-size:20px; }
+.asset-rental-unit-price dd { color:#8a786c; font-size:12px; }
+.asset-rental-project-card .competition-meta { margin:0; }
+.asset-rental-projects-heading { display:flex; align-items:center; justify-content:flex-end; gap:18px; }
+.asset-rental-project-status { color:#96949a; font-size:12px; }
+.asset-rental-project-status.is-cached { color:#b08761; }
+.asset-rental-all-projects { color:#ad7460; font-size:13px; }
+.asset-rental-all-projects:hover { color:var(--red); }
+.asset-rental-empty { grid-column:1/-1; padding:55px 25px; color:#9b9694; text-align:center; border:1px solid #ece8e4; background:#fff; border-radius:8px; font-size:14px; }

@@ -1,0 +1,112 @@
+/* Project hall geometry and card hierarchy follow gec123.com/xe. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#portal-hall{background:#f6f6f6;color:#333;font-size:14px;line-height:1.42857143;--mainColor:#fd4f3e;--darkenColor:#c30;--thinColor:#dbe5fb;--noticeTagColor:#fd4f3e;--noticeDirectoryColor:#00c797;--noticeInviteColor:#0e78e7;--mainTextColor:#fff}
+#portal-hall .xe-hall{width:min(1200px,calc(100% - 48px));padding:22px 0 30px}
+.xe-filters{border:1px solid #bcbcbc;background:white}
+.xe-filter-row{display:grid;grid-template-columns:12.5% 8.333333% minmax(0,1fr);min-height:46px;position:relative}
+.xe-filter-row+.xe-filter-row{border-top:1px dotted #ddd}
+.xe-filter-label{color:#999;text-align:center;padding:13px}
+.xe-filter-all{padding:12px 0 0 22px}
+.xe-filters button{font-size:13px;font-weight:400;line-height:1.42857143;border:1px solid transparent;padding:1px 10px;min-height:22px;border-radius:100px;color:#4b4b4b;background:transparent;white-space:nowrap}
+.xe-filters button:hover{background:#f6f6f6;color:#4b4b4b}
+.xe-filter-all button{background:#efefef;color:#585858}
+.xe-filters button[aria-pressed=true]{color:#c30;border-color:#c30;background:#ffedeb}
+.xe-filter-options{display:flex;flex-wrap:wrap;align-content:start;list-style:none;padding:0 10px 12px 30px;margin:0;gap:0}
+.xe-filter-options>li{list-style:none;display:block;min-width:120px;margin:12px 40px 0 0}
+.xe-filter-options>li:last-child{margin-right:0}
+.xe-region-options{padding-bottom:12px}
+.xe-district-group{position:relative;font-size:13px}
+.xe-district-group summary{cursor:pointer;list-style:none;color:#4b4b4b;display:inline-flex;gap:8px;align-items:center;padding:2px 10px;border:1px solid transparent;min-height:24px;white-space:nowrap}
+.xe-district-group summary::-webkit-details-marker{display:none}
+.xe-district-group summary:after{content:'⌄';color:#949494;font-size:13px}
+.xe-district-group summary:hover{background:#f6f6f6}
+.xe-district-group summary[data-selected=true]{color:#c30;border:1px solid #c30;border-radius:100px;background:#ffedeb}
+.xe-district-group[open] summary{position:relative;z-index:3;background:#fcfcfc;border:1px solid #b4b4b4;border-bottom-color:#fcfcfc;border-radius:0}
+.xe-district-panel{position:absolute;z-index:2;top:calc(100% - 1px);left:0;width:430px;background:#fcfcfc;border:1px solid #b4b4b4;padding:8px 10px;box-shadow:0 4px 9px #0000000a;display:flex;flex-wrap:wrap;gap:7px 12px}
+.xe-province-panel{width:590px;max-height:300px;overflow:auto}
+.xe-filter-options>li:nth-last-child(-n+2) .xe-district-panel{left:auto;right:0}
+.xe-filter-options>li:first-child .xe-province-panel{left:0;right:auto}
+.xe-district-panel button{margin:2px 0;min-width:70px;text-align:left}
+.xe-district-panel .xe-region-all{background:#efefef}
+.xe-search-panel{display:grid;grid-template-columns:12.5% minmax(0,1fr);border:1px solid #bcbcbc;margin:20px 0;background:#fff}
+.xe-project-total{border-right:1px solid #cecece;padding-top:8px;text-align:center;display:flex;flex-direction:column;justify-content:flex-start}
+.xe-project-total p{font-size:12px;color:#999;margin:14px 0}
+.xe-project-total strong{font-size:30px;color:#ea5c49;font-weight:400;line-height:1.43}
+.xe-search-fields{min-width:0}
+.xe-search-top{display:grid;grid-template-columns:29.166667% 29.166667% minmax(0,1fr);align-items:center;padding:10px 0;border-bottom:1px solid #cecece;min-height:55px}
+.xe-search-top>input{margin:0 10px;width:calc(100% - 20px)}
+.xe-search-panel input{border:1px solid #ccc;border-radius:4px;height:34px;background:#fff;color:#555;padding:6px 12px;box-shadow:inset 0 1px 1px #00000013;font-size:14px;line-height:1.42857143;min-width:0;max-width:100%}
+.xe-search-panel input::placeholder{color:#999}
+.xe-search-panel input:focus{border-color:#66afe9;outline:0;box-shadow:inset 0 1px 1px #00000013,0 0 8px #66afe999}
+.xe-budget-range{display:flex;align-items:center;gap:8px;min-width:0;padding:0 10px;position:relative}
+.xe-budget-range>input{width:calc((100% - 26px)/2);padding-left:10px;padding-right:7px;font-size:12px}
+.xe-budget-range>span{color:#777;font-size:12px}
+.xe-budget-range #xe-limit-unit:empty{display:none}
+.xe-budget-range #xe-limit-unit{position:absolute;right:13px;background:#fff;padding-left:3px;font-size:10px}
+.xe-sort{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 10px;gap:5px}
+.xe-sort button{font-size:12px;padding:0;border:0;background:none;color:#333;white-space:nowrap}
+.xe-sort button[aria-pressed=true],.xe-sort button:hover{color:#c30}
+.xe-sort-arrow{color:#999;margin-left:2px;font-size:13px}
+.xe-sort button[aria-pressed=true] .xe-sort-arrow{color:#c30}
+.xe-search-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 10px;min-height:55px}
+.xe-date-range{display:flex;align-items:center;gap:8px;min-width:0}
+.xe-date-range>span:first-child{flex-shrink:0;text-align:right;font-size:13px;font-weight:400;min-width:155px}
+.xe-date-range:nth-child(2)>span:first-child{min-width:118px}
+.xe-date-input{position:relative;flex:1;min-width:0}
+.xe-date-input input{width:100%;font-size:11px;padding:6px 7px;min-width:0}
+.xe-date-input>span{position:absolute;left:10px;top:9px;pointer-events:none;font-size:12px;color:#999;line-height:16px;background:white}
+.xe-date-input:focus-within>span,.xe-date-input.has-value>span{display:none}
+.xe-date-input:not(.has-value):not(:focus-within) input::-webkit-datetime-edit{color:transparent}
+.xe-date-separator{font-size:10px;color:#777}
+#xe-validation{margin:0;padding:0 10px 9px;color:#c30;font-size:12px}
+.xe-keyword{display:flex;align-items:center;gap:12px;font-size:12px;margin:0 0 18px;color:#777}
+.xe-keyword button{border:0;border-radius:3px;background:#eee;color:#777;font-size:12px;padding:3px 8px}
+.xe-project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:10px 0;min-height:0}
+.xe-project-grid>.skeleton{height:398px;border-radius:0;border:1px solid #dadada}
+.xe-project-grid .enquiry-item{position:relative;min-width:0;width:100%;height:398px;border:1px solid #dadada;background:#f8f8f8;box-shadow:0 0 10px #ddd;transition:all .3s ease}
+.xe-project-grid .enquiry-item:hover{border-color:#fd4f3e;box-shadow:0 0 6px #c30,0 26px 40px -24px #dbe5fb;transform:translateY(-6px)}
+.xe-card-main{display:block;color:inherit;text-decoration:none}
+.xe-card-main:hover{color:inherit;text-decoration:none}
+.enquiry-item .content-wrap{padding:20px 20px 0;height:258px;background:white;text-align:left;border-radius:5px 5px 0 0}
+.enquiry-item .buyer{overflow:hidden;margin-bottom:8px;font-size:14px;line-height:20px}
+.enquiry-item .buyerName{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;color:#333}
+.enquiry-item .title{font-size:16px;line-height:22.85px;color:#555;width:98%;font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0 0 10px}
+.enquiry-item .tags{min-height:27px}
+.enquiry-item .content-wrap i{border:1px solid #fd4f3e;padding:2px 10px;font-size:12px;line-height:17.14px;font-style:normal;background:#fff;color:#fd4f3e;margin-right:5px;border-radius:100px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.enquiry-item .content-wrap i.district{max-width:48%}
+.enquiry-item .content-wrap i.package-no{max-width:20%}
+.enquiry-item .content-wrap i.change{color:#ff3131;background:#ffeaea;max-width:30%}
+.enquiry-item .enquiryWay{min-height:29px}
+.enquiry-item .content-wrap i.purchase{border-color:#0e78e7;color:#0e78e7;max-width:35%}
+.enquiry-item .content-wrap i.profield{color:#cd7f32;border-color:#d9d919;max-width:57%;font-weight:700}
+.enquiry-item .content-wrap i.directory{border-color:#00c797;color:#00c797;max-width:100%}
+.enquiry-item .budget{margin:5px 0 10px;text-align:center}
+.enquiry-item .price .currency{font-size:30px;line-height:42.85px;margin-left:10px;color:#ff3c00!important;font-weight:400;font-variant-numeric:tabular-nums}
+.enquiry-item .price .unit{color:#333;font-size:12px;margin-left:5px}
+.enquiry-item .budget .disc{color:#999;font-size:14px;line-height:20px}
+.enquiry-item .state-wrap{height:100px;position:relative;background:#f8f8f8}
+.enquiry-item .state-wrap>label{display:block;padding:10px 20px;font-weight:100;font-size:14px;line-height:20px;color:#666;white-space:nowrap}
+.enquiry-item .state-tag{position:absolute;top:0;right:0;color:#fff;font-style:normal;padding:3px 12px;font-size:14px;line-height:20px}
+.enquiry-item .state-tag.bid-running{background:#fd4f3e}
+.enquiry-item .state-tag.bid-waiting{background:#19aa6b}
+.enquiry-item .state-tag.bid-end{background:#989898}
+.enquiry-item .state-tag.end{background:#b4a290}
+.enquiry-item .state-tag.cancel{background:#24aca7}
+.enquiry-item .countdown-wrap{text-align:center;margin-top:12px;font-size:12px;color:#333;min-height:20px;white-space:nowrap}
+.enquiry-item .countdown-wrap:not([data-xe-countdown]){min-height:0}
+.enquiry-item .countdown i{padding:3px 5px;margin-right:3px;background:#666;color:#fff;font-style:normal;border-radius:3px;font-size:12px;line-height:17px}
+.enquiry-item .faild-or-wait{text-align:center;color:#666;background:#fff;border:1px solid #e0e0e0;border-radius:100px;padding:10px;width:80%;margin:0 auto;font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.enquiry-item .result-bingo{padding:0 10px 5px;color:#666;font-size:12px;line-height:20px}
+.enquiry-item .result-bingo div:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.enquiry-item .participation{height:38px;padding:10px;text-align:center;font-size:12px;line-height:17px;color:#999;display:flex;align-items:center;gap:5px;justify-content:space-between;position:relative}
+.enquiry-item .btn-bid{margin-left:auto;padding:1px 10px;line-height:18px;color:white;background:#fd4f3e;border:1px solid #fd4f3e;border-radius:3px;font-size:12px;white-space:nowrap}
+.enquiry-item .btn-bid:hover{background:#fe7d70;border-color:#fe7d70;color:#fff}
+.enquiry-item .datetime{margin-left:auto;font-size:11px;line-height:17px;color:#999;white-space:nowrap}
+.xe-pagination{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:20px;font-size:12px;line-height:1.43;color:#333;flex-wrap:wrap;min-height:34px}
+.xe-page-info{margin-right:auto;color:#333;white-space:nowrap}.xe-page-info strong{font-weight:400;color:#ac2925}.xe-page-info span{color:gray}
+.xe-page-buttons{display:inline-flex;gap:0;align-items:center}.xe-page-buttons button{border:1px solid #ddd;background:#fff;color:#777;font-size:14px;line-height:20px;padding:6px 12px;min-width:34px;margin-left:-1px;border-radius:0}.xe-page-buttons button:first-child{border-radius:4px 0 0 4px}.xe-page-buttons button:last-child{border-radius:0 4px 4px 0}.xe-page-buttons button[aria-current=page]{background:#fd4f3e;border-color:#fd4f3e;color:white;position:relative}.xe-page-buttons button:disabled{background:#f7f7f7;color:#bbb;cursor:default}.xe-page-buttons button:not(:disabled):not([aria-current=page]):hover{background:#eee;color:#c30}.xe-page-jump{display:flex;align-items:center;gap:6px;white-space:nowrap}.xe-page-jump input{width:39px;height:28px;border:1px solid #ddd;border-radius:3px;font-size:12px;padding:3px}.xe-page-jump button{height:30px;background:#fff;border:1px solid #ccc;border-radius:4px;font-size:12px;padding:4px 8px;color:#333}
+.xe-empty{grid-column:1/-1;text-align:center;padding:100px 20px;min-height:300px;color:#a9a9a9;font-size:20px}.xe-empty button{display:block;margin:18px auto 0;font-size:13px;border:1px solid #ccc;background:#fff;color:#666;border-radius:4px;padding:7px 18px}
+@media(max-width:1247px){.xe-filter-options>li{margin-right:16px;min-width:112px}.xe-filter-all{padding-left:10px}.xe-search-top{grid-template-columns:30% 30% 40%}.xe-search-dates{grid-template-columns:1fr}.xe-date-range{max-width:650px}.xe-date-range:nth-child(2)>span:first-child{min-width:155px}.xe-project-total{justify-content:center;padding-bottom:12px}.xe-sort{gap:7px 10px;justify-content:flex-start}.enquiry-item .content-wrap{padding-inline:15px}.enquiry-item .state-wrap>label{font-size:12px;padding-left:15px}.enquiry-item .state-tag{font-size:12px;padding-inline:8px}.enquiry-item .countdown i{padding-inline:3px;margin-right:2px}.enquiry-item .datetime{font-size:10px}}
+@media(max-width:1020px){.xe-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.xe-search-top{grid-template-columns:1fr 1fr}.xe-sort{grid-column:1/-1;padding-top:12px;gap:20px}.xe-filter-row{grid-template-columns:85px 75px minmax(0,1fr)}.xe-filter-options{padding-left:14px}.xe-filter-options>li{min-width:100px;margin-right:14px}.xe-filter-label{font-size:13px}.xe-filters button{font-size:12px}.xe-pagination{gap:12px}.xe-page-jump{order:3}.xe-page-info{width:100%}}
+@media(max-width:760px){#portal-hall .xe-hall{width:calc(100% - 32px);padding-top:18px}.xe-filter-row{grid-template-columns:64px 60px minmax(0,1fr);min-height:43px}.xe-filter-label{padding:13px 4px;font-size:11px}.xe-filter-all{padding:11px 0 0 4px}.xe-filters button{font-size:11px;padding:1px 7px}.xe-filter-options{padding-left:5px;padding-right:3px;padding-bottom:10px}.xe-filter-options>li{min-width:0;margin:11px 7px 0 0}.xe-district-group{font-size:11px}.xe-district-group summary{padding:1px 6px;gap:5px}.xe-district-panel,.xe-province-panel{position:fixed!important;left:16px!important;right:16px!important;top:auto;width:auto;max-height:260px;overflow:auto;margin-top:3px;padding:10px}.xe-district-panel button{min-width:61px}.xe-search-panel{grid-template-columns:1fr;margin-top:15px}.xe-project-total{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:10px 12px;border-right:0;border-bottom:1px solid #ddd}.xe-project-total p{margin:0;font-size:11px}.xe-project-total strong{font-size:21px}.xe-search-top{padding-top:12px;grid-template-columns:1fr}.xe-search-top>input{font-size:12px}.xe-budget-range{margin-top:10px}.xe-budget-range input{font-size:11px;width:calc((100% - 26px)/2)}.xe-sort{flex-wrap:wrap;gap:13px;justify-content:flex-start;padding:13px 10px 0}.xe-sort button{font-size:10px}.xe-sort-arrow{font-size:10px}.xe-search-dates{padding:12px 10px;gap:12px}.xe-date-range{flex-wrap:wrap;gap:5px}.xe-date-range>span:first-child,.xe-date-range:nth-child(2)>span:first-child{min-width:0;width:100%;font-size:11px;text-align:left;margin-bottom:2px}.xe-date-input input{font-size:11px}.xe-keyword{font-size:11px;flex-wrap:wrap}.xe-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:5px}.xe-project-grid .enquiry-item{height:370px}.enquiry-item .content-wrap{height:237px;padding:15px 12px 0}.enquiry-item .buyerName{font-size:11px}.enquiry-item .buyer{margin-bottom:6px}.enquiry-item .title{font-size:13px;margin-bottom:8px}.enquiry-item .content-wrap i{font-size:10px;padding:1px 6px}.enquiry-item .content-wrap i.district{max-width:100%}.enquiry-item .tags{min-height:24px}.enquiry-item .enquiryWay{min-height:25px}.enquiry-item .price .currency{font-size:23px;margin-left:0;line-height:38px}.enquiry-item .price .unit{font-size:10px;margin-left:3px}.enquiry-item .budget .disc{font-size:11px}.enquiry-item .state-wrap{height:95px}.enquiry-item .state-wrap>label{font-size:10px;white-space:normal;padding:32px 8px 0;line-height:16px}.enquiry-item .state-tag{font-size:10px;padding:2px 7px}.enquiry-item .countdown-wrap{font-size:9px;margin-top:9px}.enquiry-item .countdown i{font-size:9px;padding:2px;margin-right:1px}.enquiry-item .participation{padding:8px 7px;font-size:9px;gap:3px}.enquiry-item .btn-bid{font-size:9px;padding:1px 4px}.enquiry-item .datetime{font-size:8px;white-space:normal;text-align:right}.enquiry-item .faild-or-wait{font-size:11px;padding:8px;margin-top:5px}.enquiry-item .result-bingo{font-size:10px;margin-top:3px}.xe-pagination{justify-content:center;font-size:10px;gap:12px}.xe-page-info{text-align:center;margin-right:0}.xe-page-buttons button{font-size:10px;padding:5px 7px;min-width:26px;line-height:18px}.xe-page-jump{font-size:10px}.xe-empty{font-size:14px;padding:65px 15px}}
+@media(max-width:380px){.xe-project-grid{grid-template-columns:1fr}.xe-project-grid .enquiry-item{height:398px}.enquiry-item .content-wrap{height:258px;padding:20px}.enquiry-item .buyerName{font-size:14px}.enquiry-item .title{font-size:16px}.enquiry-item .content-wrap i{font-size:12px}.enquiry-item .price .currency{font-size:30px}.enquiry-item .state-wrap>label{padding:10px 20px;font-size:13px}.enquiry-item .countdown-wrap{margin-top:16px;font-size:12px}.enquiry-item .countdown i{padding:3px 4px;font-size:12px}.enquiry-item .participation,.enquiry-item .btn-bid,.enquiry-item .datetime{font-size:11px}}

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>招标文件智能生成 · 大家智采AI生态智脑体</title>
+
+<style>
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body { background:#eef1f6; }
+
+  body {
+
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+    color:#1f2d3d;
+
+    -webkit-font-smoothing:antialiased;
+
+  }
+
+  .page { width:1920px; margin:0 auto; background:#ffffff; }
+
+  /* 内容统一容器：1200px 居中 */
+
+  .sec-inner { width:1200px; margin:0 auto; }
+
+
+
+  .logo { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; color:#1e3a8f; letter-spacing:1px; }
+
+  .logo-mark {
+
+    width:34px; height:34px; border-radius:9px;
+
+    object-fit:contain; flex-shrink:0;
+
+  }
+
+  .logo small { font-size:11px; font-weight:400; color:#7c8db5; display:block; letter-spacing:2px; }
+
+  .btn-primary {
+
+    background:linear-gradient(135deg,#4f7cff,#2b50d9); color:#fff; font-size:15px; font-weight:600;
+
+    padding:13px 38px; border-radius:24px; text-decoration:none;
+
+    box-shadow:0 8px 20px rgba(59,96,222,.35); letter-spacing:1px;
+
+    display:inline-block;
+
+  }
+
+
+
+  /* hero 右侧视觉 */
+
+
+
+  .doc-stack { position:absolute; right:150px; top:60px; width:200px; height:244px; }
+
+  .doc-sheet {
+
+    position:absolute; inset:0; background:#fff; border-radius:14px;
+
+    box-shadow:0 24px 44px rgba(43,80,217,.20);
+
+    padding:24px 22px; border:1px solid rgba(79,124,255,.16);
+
+  }
+
+  .doc-sheet.back1 { transform:rotate(-8deg) translate(-18px,8px); background:#e9f0ff; box-shadow:0 12px 26px rgba(43,80,217,.12); }
+
+  .doc-sheet.back2 { transform:rotate(6deg) translate(16px,-6px); background:#f3f7ff; box-shadow:0 12px 26px rgba(43,80,217,.12); }
+
+  .doc-top { margin-bottom:16px; }
+
+  .doc-top span { height:12px; border-radius:6px; background:linear-gradient(90deg,#4f7cff,#7a5cff); width:64px; display:block; }
+
+  .doc-line { height:8px; border-radius:4px; background:#e4ebfb; margin-bottom:10px; }
+
+  .doc-line.w70 { width:70%; } .doc-line.w90 { width:90%; } .doc-line.w50 { width:50%; }
+
+  .doc-table { margin-top:14px; border:1px solid #e4ebfb; border-radius:6px; overflow:hidden; }
+
+  .doc-table i { display:block; height:13px; border-bottom:1px solid #eef2fb; }
+
+  .doc-table i:last-child { border-bottom:none; }
+
+  .doc-table i:nth-child(odd) { background:#f6f9ff; }
+
+  .doc-check {
+
+    position:absolute; right:-14px; bottom:-12px; width:54px; height:54px; border-radius:50%;
+
+    background:linear-gradient(135deg,#3ad07f,#1fa85f); color:#fff; font-size:28px; font-weight:800;
+
+    display:flex; align-items:center; justify-content:center;
+
+    border:4px solid #f2f6ff; box-shadow:0 10px 22px rgba(31,168,95,.35);
+
+  }
+
+  .float-card {
+
+    position:absolute; background:rgba(255,255,255,.94); border-radius:14px; padding:12px 18px;
+
+    font-size:12.5px; color:#2b3c66; box-shadow:0 10px 28px rgba(43,80,217,.16);
+
+    z-index:2;
+
+  }
+
+  .float-card b { display:block; font-size:14px; color:#14245c; margin-bottom:3px; }
+
+  .fc1 { right:318px; top:14px; }
+
+  .fc2 { right:-40px; top:152px; }
+
+  .fc3 { right:296px; top:300px; }
+
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+
+  .dot-blue { background:#4f7cff; } .dot-violet { background:#7a5cff; } .dot-green { background:#2ec97e; }
+
+
+
+  /* ============ 通用 Section ============ */
+
+  .section { padding:72px 0 80px; }
+
+  .sec-head { text-align:center; margin-bottom:48px; }
+
+  .sec-head h2 { font-size:32px; color:#14245c; letter-spacing:2px; }
+
+  .sec-head h2 em { font-style:normal; color:#2b50d9; }
+
+  .sec-head .line { width:56px; height:4px; border-radius:2px; background:linear-gradient(90deg,#4f7cff,#7a5cff); margin:16px auto 0; }
+
+  .sec-head .sub { margin-top:16px; font-size:14px; color:#6a7794; }
+
+
+
+  /* ============ 用户痛点 ============ */
+
+  .pain-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+
+  .pain-card { background:#f7f9ff; border:1px solid #e6ecfb; border-radius:18px; padding:30px 30px 28px; }
+
+  .pain-icon {
+
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+
+    margin-bottom:18px; background:linear-gradient(135deg,rgba(79,124,255,.14),rgba(122,92,255,.14));
+
+  }
+
+  .pain-icon svg { width:26px; height:26px; }
+
+  .pain-card h3 { font-size:17px; color:#14245c; margin-bottom:12px; }
+
+  .pain-card h3 .no { font-size:13px; color:#7c8db5; font-weight:600; margin-right:8px; }
+
+  .pain-card p { font-size:13.5px; line-height:1.85; color:#5a6784; }
+
+  .pain-stat {
+
+    grid-column:1 / -1; display:flex; align-items:center; justify-content:space-around;
+
+    background:linear-gradient(100deg,#f2f6ff,#fafbff); border:1px dashed rgba(79,124,255,.35);
+
+    border-radius:16px; padding:24px 30px;
+
+  }
+
+  .pain-stat div { text-align:center; }
+
+  .pain-stat b { display:block; font-size:26px; font-weight:800; color:#2b50d9; letter-spacing:1px; }
+
+  .pain-stat span { font-size:12.5px; color:#6a7794; }
+
+
+
+  /* ============ 服务内容（深色横幅区） ============ */
+
+  .service-band {
+
+    background:
+
+      radial-gradient(ellipse 700px 380px at 15% 0%, rgba(96,146,255,.22), transparent 65%),
+
+      radial-gradient(ellipse 600px 360px at 90% 100%, rgba(122,92,255,.20), transparent 65%),
+
+      linear-gradient(160deg,#16255c 0%,#1c2f78 55%,#233a94 100%);
+
+    padding:72px 0 80px;
+
+  }
+
+  .service-band .sec-head h2 { color:#ffffff; }
+
+  .service-band .sec-head h2 em { color:#8fb1ff; }
+
+  .service-band .sec-head .line { background:linear-gradient(90deg,#6ea0ff,#a88cff); }
+
+  .service-band .sec-head .sub { color:rgba(255,255,255,.55); }
+
+  .svc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+
+  .svc-card {
+
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+
+    border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:30px 28px;
+
+  }
+
+  .svc-top { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+
+  .svc-num {
+
+    width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#6ea0ff,#4f7cff);
+
+    color:#fff; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center;
+
+    box-shadow:0 6px 16px rgba(79,124,255,.4); flex-shrink:0;
+
+  }
+
+  .svc-card h3 { color:#ffffff; font-size:18px; letter-spacing:.5px; }
+
+  .svc-card p { color:rgba(255,255,255,.72); font-size:13.5px; line-height:1.9; }
+
+  .svc-tag {
+
+    display:inline-block; margin-top:16px; font-size:11.5px; color:#a8c4ff;
+
+    background:rgba(110,160,255,.14); border:1px solid rgba(110,160,255,.35);
+
+    padding:4px 12px; border-radius:12px;
+
+  }
+
+  /* 深色区数据卡 */
+
+  .svc-stat {
+
+    display:flex; flex-direction:column; justify-content:center; gap:20px;
+
+    background:linear-gradient(150deg,rgba(110,160,255,.18),rgba(122,92,255,.10));
+
+    border:1px solid rgba(140,175,255,.32); border-radius:18px; padding:30px 36px;
+
+  }
+
+  .svc-stat-row { display:flex; align-items:baseline; gap:12px; }
+
+  .svc-stat-row b { font-size:36px; font-weight:800; color:#ffffff; letter-spacing:1px; line-height:1; }
+
+  .svc-stat-row span { font-size:13px; color:rgba(255,255,255,.62); }
+
+
+
+  /* ============ 用户价值 ============ */
+
+  .value-list { display:flex; flex-direction:column; gap:18px; }
+
+  .value-item {
+
+    display:flex; align-items:flex-start; gap:22px;
+
+    background:linear-gradient(90deg,#f5f8ff 0%,#fdfdff 100%);
+
+    border:1px solid #e6ecfb; border-radius:16px; padding:24px 28px;
+
+  }
+
+  .value-no {
+
+    flex-shrink:0; width:54px; height:54px; border-radius:16px;
+
+    background:linear-gradient(135deg,#4f7cff,#7a5cff); color:#fff; font-size:20px; font-weight:700;
+
+    display:flex; align-items:center; justify-content:center;
+
+    box-shadow:0 8px 18px rgba(79,124,255,.30);
+
+  }
+
+  .value-body h3 { font-size:17px; color:#14245c; margin-bottom:8px; }
+
+  .value-body p { font-size:13.5px; line-height:1.85; color:#5a6784; }
+
+
+
+  /* ============ 底部 CTA ============ */
+
+  .cta-band {
+
+    width:1200px; margin:0 auto 72px; border-radius:22px;
+
+    background:
+
+      radial-gradient(ellipse 460px 260px at 85% 30%, rgba(255,255,255,.14), transparent 70%),
+
+      linear-gradient(120deg,#3d68e8 0%,#2b50d9 55%,#4b36c9 100%);
+
+    padding:48px 56px; display:flex; align-items:center; justify-content:space-between;
+
+    box-shadow:0 20px 44px rgba(43,80,217,.30);
+
+  }
+
+  .cta-band h3 { color:#fff; font-size:26px; letter-spacing:1px; margin-bottom:10px; }
+
+  .cta-band p { color:rgba(255,255,255,.75); font-size:14px; }
+
+  .cta-band .btn-primary { background:#fff; color:#2b50d9; box-shadow:0 8px 20px rgba(10,20,60,.25); }
+
+
+
+  /* ============ 页脚 ============ */
+
+  .footer { background:linear-gradient(120deg,#16255c 0%,#233a94 100%); padding:40px 0; }
+
+  .footer .sec-inner { display:flex; align-items:center; justify-content:space-between; padding:0 48px; }
+
+  .footer .logo { color:#fff; }
+
+  .footer .logo small { color:rgba(255,255,255,.45); }
+
+  .footer-right { font-size:12.5px; color:rgba(255,255,255,.55); text-align:right; line-height:1.9; }
+
+</style>
+
+<link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="detail-layout.css?v=shared-banner-2">
+<link rel="stylesheet" href="../service-detail-shared.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-pages.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-mobile.css?v=2"></head>
+
+<body class="service-detail-page" data-detail="ai-product">
+<nav class="ai-detail-nav" aria-label="返回导航"><a href="../#tools">返回智能展厅</a><a href="./#ai-products">查看全部产品</a></nav>
+
+
+
+<section class="ai-detail-hero" aria-labelledby="product-title">
+  <div class="ai-detail-hero-inner">
+    <div class="ai-detail-hero-copy">
+      <p class="ai-detail-hero-badge">AI 驱动的标书智能编制体系</p>
+      <h1 id="product-title">标书生成服务<span class="ai-detail-hero-subtitle">让编标从数天到十分钟</span></h1>
+      <p class="ai-detail-hero-description">上传实施计划文件，自动解析项目需求、匹配采购法规与评审规则，数分钟生成涵盖十大章节、数十张结构化对比表格的规范标书，可直接作为评审参考。</p>
+      <a class="ai-detail-hero-action" href="https://www.djzcai.com/service-marketplace" target="_blank" rel="noopener noreferrer">立即试用</a>
+    </div>
+    <div class="ai-detail-hero-art" aria-hidden="true">
+      <div class="ai-detail-hero-composition">
+
+        <div class="float-card fc1"><b>十大章节自动生成</b>结构完整 · 层级清晰</div>
+
+        <div class="float-card fc2">
+
+          <b>数据全量填充</b>
+
+          <span class="dot dot-blue"></span>参数表&nbsp;
+
+          <span class="dot dot-violet"></span>报价表&nbsp;
+
+          <span class="dot dot-green"></span>评分表
+
+        </div>
+
+        <div class="float-card fc3"><b>十分钟级成稿</b>规范排版 · 可直接归档</div>
+
+
+
+        <div class="doc-stack">
+
+          <div class="doc-sheet back1"></div>
+
+          <div class="doc-sheet back2"></div>
+
+          <div class="doc-sheet">
+
+            <div class="doc-top"><span></span></div>
+
+            <div class="doc-line w90"></div>
+
+            <div class="doc-line w70"></div>
+
+            <div class="doc-line"></div>
+
+            <div class="doc-line w50"></div>
+
+            <div class="doc-table"><i></i><i></i><i></i><i></i></div>
+
+            <div class="doc-check">✓</div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+
+
+  <!-- 一、用户痛点 -->
+
+  <div class="section">
+
+    <div class="sec-inner">
+
+      <div class="sec-head">
+
+        <h2>标书编制中的四大<em>效率与合规痛点</em></h2>
+
+        <div class="line"></div>
+
+      </div>
+
+      <div class="pain-grid">
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" stroke="#4f7cff" stroke-width="1.8"/><path d="M12 9v4l3 2M9 2.5h6" stroke="#4f7cff" stroke-linecap="round" stroke-width="1.8"/></svg>
+
+          </div>
+
+          <h3><span class="no">01</span>标书编制耗时，动辄数天</h3>
+
+          <p>一份完整的采购标书动辄数十页，涉及项目信息、资格要求、技术参数、商务条款、报价明细等大量内容，人工编写通常需要数天甚至更长时间，严重挤占项目推进节奏。</p>
+
+        </div>
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg fill="none" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" stroke="#4f7cff" stroke-linejoin="round" stroke-width="1.8"/><path d="M12 10v4M12 17.5v.5" stroke="#4f7cff" stroke-linecap="round" stroke-width="2"/></svg>
+
+          </div>
+
+          <h3><span class="no">02</span>结构缺失易漏，合规风险高</h3>
+
+          <p>标书涉及资格审查、符合性审查、技术参数、商务条款、报价审查、评分汇总等多个模块，人工编写容易出现章节缺失、内容不完整，一旦遗漏便直接构成合规风险。</p>
+
+        </div>
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg fill="none" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2" stroke="#4f7cff" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#4f7cff" stroke-linecap="round" stroke-width="1.8"/></svg>
+
+          </div>
+
+          <h3><span class="no">03</span>参数整理繁琐，数据难一致</h3>
+
+          <p>采购项目往往包含数十项产品参数，需逐一编制技术规格表、报价对比表、分项明细表，人工整理耗时且容易出错，前后数据一致性难以保障。</p>
+
+        </div>
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg fill="none" viewBox="0 0 24 24"><path d="M12 4v15M8 19h8" stroke="#4f7cff" stroke-linecap="round" stroke-width="1.8"/><path d="M12 6L6 8l-3 5c0 1.6 1.4 2.6 3 2.6s3-1 3-2.6L6 8M12 6l6 2 3 5c0 1.6-1.4 2.6-3 2.6s-3-1-3-2.6l3-5" stroke="#4f7cff" stroke-linejoin="round" stroke-width="1.6"/></svg>
+
+          </div>
+
+          <h3><span class="no">04</span>法规合规要求高，专业门槛硬</h3>
+
+          <p>资格条件设置、评审标准制定、价格扣除政策等均需准确引用法规条文，条款口径与政策依据缺一不可，对编写人员的专业素养要求极高。</p>
+
+        </div>
+
+
+
+        <div class="pain-stat">
+
+          <div><b>数十页起</b><span>单份标书篇幅</span></div>
+
+          <div><b>10 大章节</b><span>必备结构模块</span></div>
+
+          <div><b>数天 → 十分钟</b><span>编制周期压缩</span></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 二、服务内容 -->
+
+  <div class="service-band" id="service">
+
+    <div class="sec-inner">
+
+      <div class="sec-head">
+
+        <h2>覆盖编标全流程的五项<em>智能服务</em></h2>
+
+        <div class="line"></div>
+
+        <div class="sub">解析为核心 · 规则为底座 · 从上传到成稿全自动</div>
+
+      </div>
+
+      <div class="svc-grid">
+
+        <div class="svc-card">
+
+          <div class="svc-top"><div class="svc-num">1</div><h3>实施计划智能解析</h3></div>
+
+          <p>上传实施计划文件后，系统自动解析项目信息、产品参数、预算数据等关键内容，识别采购方式、评审规则与资格要求，形成标书编制的结构化数据底座，替代人工逐项录入与整理。</p>
+
+          <span class="svc-tag">结构化数据底座 · 口径一致</span>
+
+        </div>
+
+        <div class="svc-card">
+
+          <div class="svc-top"><div class="svc-num">2</div><h3>标书章节自动生成</h3></div>
+
+          <p>依据政府采购标书规范，自动生成项目基本信息、资格审查、符合性审查、技术参数、商务条款、异常低价审查、报价要求、评分汇总、审查结论及完整附录十大章节，结构完整、层级清晰。</p>
+
+          <span class="svc-tag">十大章节 · 章节无缺漏</span>
+
+        </div>
+
+        <div class="svc-card">
+
+          <div class="svc-top"><div class="svc-num">3</div><h3>结构化表格与数据填充</h3></div>
+
+          <p>自动生成资格条件审查表、实质性响应审查表、技术参数对比表、商务条款对比表、分项报价明细表等数十张结构化表格，产品参数与报价数据全量覆盖、精确至单品单价，前后对应、可回溯核验。</p>
+
+          <span class="svc-tag">数十张表格 · 精确至单价</span>
+
+        </div>
+
+        <div class="svc-card">
+
+          <div class="svc-top"><div class="svc-num">4</div><h3>法规与评审规则匹配</h3></div>
+
+          <p>内置政府采购、招投标法规库与评审规则引擎，自动匹配采购方式对应的法定流程、资格条件设置要求、评审标准与价格扣除政策，确保标书内容合规合法、有据可依。</p>
+
+          <span class="svc-tag">法规库 + 评审规则引擎</span>
+
+        </div>
+
+        <div class="svc-card">
+
+          <div class="svc-top"><div class="svc-num">5</div><h3>格式规范与编辑留痕</h3></div>
+
+          <p>统一章节编号、表格格式与排版风格，符合政府采购标书规范要求，可直接用于采购流程；支持在线编辑与二次调整，修改过程全程留痕，确保最终定稿准确一致、可追溯。</p>
+
+          <span class="svc-tag">在线编辑 · 全程留痕</span>
+
+        </div>
+
+        <div class="svc-stat">
+
+          <div class="svc-stat-row"><b>10</b><span>大章节完整体例</span></div>
+
+          <div class="svc-stat-row"><b>10min</b><span>分钟级完成成稿</span></div>
+
+          <div class="svc-stat-row"><b>数十张</b><span>结构化对比表格</span></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 三、用户价值 -->
+
+  <div class="section">
+
+    <div class="sec-inner">
+
+      <div class="sec-head">
+
+        <h2>从编制提速到标准归档的三重<em>用户价值</em></h2>
+
+        <div class="line"></div>
+
+      </div>
+
+      <div class="value-list">
+
+        <div class="value-item">
+
+          <div class="value-no">1</div>
+
+          <div class="value-body">
+
+            <h3>编制提速，一键成稿</h3>
+
+            <p>标书编制从数天压缩至十分钟级，自动解析实施计划并一键生成完整标书文件，编制人员从逐页撰写中解放出来，集中精力研判项目关键条款，整体效率提升数十倍。</p>
+
+          </div>
+
+        </div>
+
+        <div class="value-item">
+
+          <div class="value-no">2</div>
+
+          <div class="value-body">
+
+            <h3>全面覆盖，源头管控</h3>
+
+            <p>十大章节全覆盖、全量参数自动提取、法规智能匹配，从源头杜绝结构缺失、数据遗漏与合规风险，让标书在成稿阶段即具备可评审的完整度与规范性。</p>
+
+          </div>
+
+        </div>
+
+        <div class="value-item">
+
+          <div class="value-no">3</div>
+
+          <div class="value-body">
+
+            <h3>统一格式，标准归档</h3>
+
+            <p>统一章节编号与表格格式，标准化产出可直接归档留存，消除不同编写人员之间的质量差异，让每一份标书都以同样的专业标准交付。</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- 底部 CTA -->
+
+  <div class="cta-band">
+
+    <div>
+
+      <h3>上传实施计划，十分钟生成一份规范标书</h3>
+
+      <p>从需求解析到章节生成，从表格填充到格式归档，一站式完成标书编制</p>
+
+    </div>
+
+    <a class="btn-primary" href="https://www.djzcai.com/service-marketplace" target="_blank" rel="noopener noreferrer">立即试用</a>
+
+  </div>
+
+
+
+  <!-- 页脚 -->
+
+  <div class="footer">
+
+    <div class="sec-inner">
+
+      <div class="logo"><img class="logo-mark" src="data:image/png;base64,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" alt="大家智采AI生态智脑体"><div>大家智采AI生态智脑体<small>智能采购服务平台</small></div></div>
+
+      <div class="footer-right">
+
+        标书生成服务 · 产品详情<br>
+
+        © 2026 大家智采AI生态智脑体 版权所有
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+</div>
+
+</body>
+
+</html>
+

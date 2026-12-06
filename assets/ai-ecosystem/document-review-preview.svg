@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+<title>采购文件风险审查功能界面示意</title>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">
+<rect x="0" y="0" width="640" height="400" rx="0" fill="#eef2f8"/>
+<rect x="16" y="16" width="608" height="368" rx="9" fill="#fff" stroke="#dce4ef"/>
+<rect x="17" y="68" width="606" height="315" rx="0" fill="#f7f9fc"/>
+<rect x="32" y="31" width="26" height="26" rx="6" fill="#2464d8"/>
+<path d="M39 38h12M39 43h12M39 48h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<text x="69" y="51" font-size="20" fill="#24334a" font-weight="600">采购文件风险审查</text>
+<text x="548" y="49" font-size="13" fill="#94a3b8" font-weight="400">功能示意</text>
+<path d="M17 68H623" stroke="#e6ebf2" stroke-width="1"/>
+<text x="34" y="94" font-size="15" fill="#2563c4" font-weight="600">文件审查</text>
+<path d="M33 106H116" stroke="#2865ce" stroke-width="2"/>
+<rect x="512" y="79" width="94" height="27" rx="4" fill="#2464d8"/>
+<text x="529" y="98" font-size="14" fill="#fff" font-weight="500">导出报告</text>
+<rect x="32" y="122" width="320" height="246" rx="5" fill="#fff" stroke="#e4eaf2"/>
+<text x="48" y="148" font-size="16" fill="#24334a" font-weight="600">招标文件 · 原文</text>
+<rect x="254" y="131" width="82" height="24" rx="4" fill="#eaf2ff"/><text x="263" y="148" font-size="13" fill="#2563c4" font-weight="500">定位原文</text>
+<path d="M44 160H340" stroke="#e6ebf2" stroke-width="1"/>
+<text x="49" y="189" font-size="17" fill="#334155" font-weight="600">第一章  供应商资格要求</text>
+<text x="49" y="218" font-size="15" fill="#78869a" font-weight="400">供应商应具有独立承担民事</text>
+<text x="49" y="243" font-size="15" fill="#78869a" font-weight="400">责任的能力，并具备履约条件。</text>
+<rect x="46" y="256" width="288" height="29" rx="3" fill="#fff0e6"/>
+<rect x="46" y="256" width="3" height="29" rx="1" fill="#e7954b"/>
+<text x="55" y="276" font-size="15" fill="#ad6538" font-weight="400">须在项目所在地设有服务机构。</text>
+<text x="49" y="310" font-size="15" fill="#78869a" font-weight="400">按要求提供相关证明材料，</text>
+<text x="49" y="335" font-size="15" fill="#78869a" font-weight="400">并对材料的真实性负责。</text>
+<rect x="366" y="122" width="242" height="246" rx="5" fill="#fff" stroke="#e4eaf2"/>
+<text x="382" y="148" font-size="16" fill="#24334a" font-weight="600">审查意见</text>
+<text x="539" y="147" font-size="13" fill="#c17c35" font-weight="400">待复核</text>
+<path d="M378 160H596" stroke="#e6ebf2" stroke-width="1"/>
+<rect x="380" y="174" width="214" height="105" rx="5" fill="#fffaf5" stroke="#f1dfc9"/>
+<text x="394" y="197" font-size="16" fill="#9e6331" font-weight="600">资格条件设置</text>
+<text x="394" y="222" font-size="14" fill="#826b55" font-weight="400">关注地域限制表述</text>
+<text x="394" y="247" font-size="13" fill="#9a8b7d" font-weight="400">建议核查条款设置依据</text>
+<rect x="380" y="292" width="214" height="60" rx="5" fill="#f5f8fe"/>
+<text x="394" y="315" font-size="13" fill="#60738d" font-weight="400">原文与审查意见同步定位</text>
+<text x="394" y="337" font-size="13" fill="#8492a6" font-weight="400">逐项核对 · 留存处理记录</text>
+</g></svg>

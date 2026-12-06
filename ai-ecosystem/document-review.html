@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>招标文件风险审查 · 大家智采AI生态智脑体</title>
+
+<style>
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: #eef1f6; }
+
+  body {
+
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+    color: #1f2d3d;
+
+    -webkit-font-smoothing: antialiased;
+
+  }
+
+  .page {
+
+    width: 1920px;
+
+    margin: 0 auto;
+
+    background: #ffffff;
+
+  }
+
+  /* 内容统一容器：1200px 居中 */
+
+  .sec-inner { width: 1200px; margin: 0 auto; }
+
+
+
+  /* ============ 顶部 Banner（1920px 全宽） ============ */
+
+  .banner { width: 1920px; margin: 0 auto; }
+
+  .banner-inner {
+
+    width: 1200px;
+
+    margin: 0 auto;
+
+    position: relative;
+
+  }
+
+
+
+  /* ============ 顶部导航 ============ */
+
+  .nav {
+
+    height: 72px;
+
+    background: rgba(255,255,255,0.9);
+
+    position: relative;
+
+    z-index: 10;
+
+  }
+
+  .nav .banner-inner {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    height: 72px;
+
+  }
+
+  .logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #1e3a8f;
+
+    letter-spacing: 1px;
+
+  }
+
+  .logo-mark {
+
+    width:34px; height:34px; border-radius:9px;
+
+    object-fit:contain; flex-shrink:0;
+
+  }
+
+  .logo small { font-size: 11px; font-weight: 400; color: #7c8db5; display: block; letter-spacing: 2px; }
+
+  .nav-links { display: flex; gap: 36px; font-size: 14px; color: #3d4a63; }
+
+  .nav-links span { cursor: pointer; transition: color .2s; }
+
+  .nav-links span:hover { color: #2b50d9; }
+
+  .nav-links span.active { color: #2b50d9; font-weight: 600; }
+
+  .nav-cta {
+
+    background: linear-gradient(135deg, #4f7cff, #2b50d9);
+
+    color: #fff; font-size: 13px;
+
+    padding: 9px 22px; border-radius: 20px; cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(59,96,222,0.3);
+
+    text-decoration: none; display: inline-block;
+
+  }
+
+
+
+  /* ============ Hero 区 ============ */
+
+  .btn-primary {
+
+    background: linear-gradient(135deg, #4f7cff, #2b50d9);
+
+    color: #fff; font-size: 15px; font-weight: 600;
+
+    padding: 13px 38px; border-radius: 24px;
+
+    box-shadow: 0 8px 20px rgba(59,96,222,0.35);
+
+    cursor: pointer; border: none; letter-spacing: 1px;
+
+    text-decoration: none; display: inline-block;
+
+  }
+
+  .btn-ghost {
+
+    color: #2b50d9; font-size: 15px;
+
+    padding: 12px 34px; border-radius: 24px;
+
+    border: 1.5px solid rgba(79,124,255,0.55);
+
+    background: rgba(255,255,255,0.7);
+
+    cursor: pointer;
+
+  }
+
+  /* hero 右侧视觉 */
+
+
+
+  .shield {
+
+    position: absolute;
+
+    right: 130px; top: 50px;
+
+    width: 200px; height: 230px;
+
+    z-index: 1;
+
+    filter: drop-shadow(0 24px 44px rgba(59,96,222,0.38));
+
+  }
+
+  .shield svg { width: 100%; height: 100%; display: block; }
+
+  .float-card {
+
+    position: absolute;
+
+    background: rgba(255,255,255,0.92);
+
+    border-radius: 14px;
+
+    padding: 12px 18px;
+
+    font-size: 12.5px;
+
+    color: #2b3c66;
+
+    box-shadow: 0 10px 28px rgba(43,80,217,0.16);
+
+    backdrop-filter: blur(4px);
+
+  }
+
+  .float-card b { display: block; font-size: 14px; color: #14245c; margin-bottom: 3px; }
+
+  .fc1 { right: 330px; top: 20px; }
+
+  .fc2 { right: -50px; top: 185px; }
+
+  .fc3 { right: 310px; top: 260px; }
+
+  .float-card { z-index: 2; }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+  .dot-high { background: #f25555; }
+
+  .dot-mid { background: #ffab2e; }
+
+  .dot-low { background: #2ec97e; }
+
+
+
+  /* ============ 通用 Section ============ */
+
+  .section { padding: 72px 0 80px; }
+
+  .sec-head { text-align: center; margin-bottom: 48px; }
+
+  .sec-head .en {
+
+    font-size: 12px; letter-spacing: 4px;
+
+    color: #7c8db5; text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+  }
+
+  .sec-head h2 {
+
+    font-size: 32px; color: #14245c;
+
+    letter-spacing: 2px;
+
+  }
+
+  .sec-head h2 em {
+
+    font-style: normal;
+
+    color: #2b50d9;
+
+  }
+
+  .sec-head .line {
+
+    width: 56px; height: 4px; border-radius: 2px;
+
+    background: linear-gradient(90deg, #4f7cff, #7a5cff);
+
+    margin: 16px auto 0;
+
+  }
+
+  .sec-head .sub {
+
+    margin-top: 16px; font-size: 14px; color: #6a7794;
+
+  }
+
+
+
+  /* ============ 用户痛点 ============ */
+
+  .pain-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+  }
+
+  .pain-card {
+
+    background: #f7f9ff;
+
+    border: 1px solid #e6ecfb;
+
+    border-radius: 18px;
+
+    padding: 30px 26px;
+
+    transition: all .25s;
+
+  }
+
+  .pain-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 14px 32px rgba(43,80,217,0.12);
+
+    border-color: rgba(79,124,255,0.45);
+
+  }
+
+  .pain-card.wide { grid-column: span 1; }
+
+  .pain-grid .row2 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+  .pain-icon {
+
+    width: 52px; height: 52px;
+
+    border-radius: 14px;
+
+    display: flex; align-items: center; justify-content: center;
+
+    margin-bottom: 18px;
+
+    background: linear-gradient(135deg, rgba(79,124,255,0.14), rgba(122,92,255,0.14));
+
+  }
+
+  .pain-icon svg { width: 26px; height: 26px; }
+
+  .pain-card h3 {
+
+    font-size: 17px; color: #14245c;
+
+    margin-bottom: 12px;
+
+  }
+
+  .pain-card h3 .no {
+
+    font-size: 13px; color: #7c8db5;
+
+    font-weight: 600; margin-right: 8px;
+
+  }
+
+  .pain-card p {
+
+    font-size: 13.5px; line-height: 1.85; color: #5a6784;
+
+  }
+
+
+
+  /* ============ 服务内容（深色横幅区） ============ */
+
+  .service-band {
+
+    background:
+
+      radial-gradient(ellipse 700px 380px at 15% 0%, rgba(96,146,255,0.22), transparent 65%),
+
+      radial-gradient(ellipse 600px 360px at 90% 100%, rgba(122,92,255,0.20), transparent 65%),
+
+      linear-gradient(160deg, #16255c 0%, #1c2f78 55%, #233a94 100%);
+
+    padding: 72px 0 80px;
+
+  }
+
+  .service-band .sec-head .en { color: rgba(255,255,255,0.45); }
+
+  .service-band .sec-head h2 { color: #ffffff; }
+
+  .service-band .sec-head h2 em { color: #8fb1ff; }
+
+  .service-band .sec-head .line { background: linear-gradient(90deg, #6ea0ff, #a88cff); }
+
+  .service-band .sec-head .sub { color: rgba(255,255,255,0.55); }
+
+  .svc-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 22px;
+
+  }
+
+  .svc-card {
+
+    background: linear-gradient(150deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+
+    border: 1px solid rgba(255,255,255,0.16);
+
+    border-radius: 18px;
+
+    padding: 30px 28px;
+
+    backdrop-filter: blur(6px);
+
+    transition: all .25s;
+
+  }
+
+  .svc-card:hover {
+
+    background: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07));
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 16px 36px rgba(8,16,50,0.4);
+
+  }
+
+  .svc-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+
+  .svc-num {
+
+    width: 40px; height: 40px; border-radius: 12px;
+
+    background: linear-gradient(135deg, #6ea0ff, #4f7cff);
+
+    color: #fff; font-weight: 700; font-size: 16px;
+
+    display: flex; align-items: center; justify-content: center;
+
+    box-shadow: 0 6px 16px rgba(79,124,255,0.4);
+
+    flex-shrink: 0;
+
+  }
+
+  .svc-card h3 { color: #ffffff; font-size: 18px; letter-spacing: 0.5px; }
+
+  .svc-card p {
+
+    color: rgba(255,255,255,0.72);
+
+    font-size: 13.5px; line-height: 1.9;
+
+  }
+
+  .svc-tag {
+
+    display: inline-block;
+
+    margin-top: 16px;
+
+    font-size: 11.5px;
+
+    color: #a8c4ff;
+
+    background: rgba(110,160,255,0.14);
+
+    border: 1px solid rgba(110,160,255,0.35);
+
+    padding: 4px 12px; border-radius: 12px;
+
+  }
+
+
+
+  /* ============ 用户价值 ============ */
+
+  .value-list { display: flex; flex-direction: column; gap: 18px; }
+
+  .value-item {
+
+    display: flex; align-items: flex-start; gap: 22px;
+
+    background: linear-gradient(90deg, #f5f8ff 0%, #fdfdff 100%);
+
+    border: 1px solid #e6ecfb;
+
+    border-radius: 16px;
+
+    padding: 24px 28px;
+
+    transition: all .25s;
+
+  }
+
+  .value-item:hover {
+
+    border-color: rgba(79,124,255,0.5);
+
+    box-shadow: 0 12px 28px rgba(43,80,217,0.10);
+
+    transform: translateX(4px);
+
+  }
+
+  .value-no {
+
+    flex-shrink: 0;
+
+    width: 54px; height: 54px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #4f7cff, #7a5cff);
+
+    color: #fff; font-size: 20px; font-weight: 700;
+
+    display: flex; align-items: center; justify-content: center;
+
+    box-shadow: 0 8px 18px rgba(79,124,255,0.30);
+
+  }
+
+  .value-body h3 { font-size: 17px; color: #14245c; margin-bottom: 8px; }
+
+  .value-body p { font-size: 13.5px; line-height: 1.85; color: #5a6784; }
+
+
+
+  /* ============ 底部 CTA ============ */
+
+  .cta-band {
+
+    width: 1200px;
+
+    margin: 0 auto 72px;
+
+    border-radius: 22px;
+
+    background:
+
+      radial-gradient(ellipse 460px 260px at 85% 30%, rgba(255,255,255,0.14), transparent 70%),
+
+      linear-gradient(120deg, #3d68e8 0%, #2b50d9 55%, #4b36c9 100%);
+
+    padding: 48px 56px;
+
+    display: flex; align-items: center; justify-content: space-between;
+
+    box-shadow: 0 20px 44px rgba(43,80,217,0.30);
+
+  }
+
+  .cta-band h3 { color: #fff; font-size: 26px; letter-spacing: 1px; margin-bottom: 10px; }
+
+  .cta-band p { color: rgba(255,255,255,0.75); font-size: 14px; }
+
+  .cta-band .btn-primary { background: #fff; color: #2b50d9; box-shadow: 0 8px 20px rgba(10,20,60,0.25); }
+
+
+
+  /* ============ 页脚 ============ */
+
+  .footer {
+
+    background: linear-gradient(120deg, #16255c 0%, #233a94 100%);
+
+    padding: 40px 0;
+
+  }
+
+  .footer .sec-inner { display: flex; align-items: center; justify-content: space-between; }
+
+  .footer .logo { color: #fff; }
+
+  .footer .logo small { color: rgba(255,255,255,0.45); }
+
+  .footer-right { font-size: 12.5px; color: rgba(255,255,255,0.55); text-align: right; line-height: 1.9; }
+
+</style>
+
+<link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="detail-layout.css?v=shared-banner-2">
+<link rel="stylesheet" href="../service-detail-shared.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-pages.css?v=20261206-unified-final"><link rel="stylesheet" href="../service-detail-mobile.css?v=2"></head>
+
+<body class="service-detail-page" data-detail="ai-product">
+<nav class="ai-detail-nav" aria-label="返回导航"><a href="../#tools">返回智能展厅</a><a href="./#ai-products">查看全部产品</a></nav>
+
+
+
+<!-- 顶部 Banner（1920px 全宽） -->
+
+<section class="ai-detail-hero" aria-labelledby="product-title">
+  <div class="ai-detail-hero-inner">
+    <div class="ai-detail-hero-copy">
+      <p class="ai-detail-hero-badge">AI 大模型驱动的智能检测体系</p>
+      <h1 id="product-title">招标文件风险检测服务<span class="ai-detail-hero-subtitle">让合规从源头开始</span></h1>
+      <p class="ai-detail-hero-description">引入 AI 大模型与法规规则库，对招标文件关键条款智能审查，精准识别高风险条款并标注政策依据，一键生成《采购文件审查报告》。</p>
+      <a class="ai-detail-hero-action" href="https://www.djzcai.com/service-marketplace" target="_blank" rel="noopener noreferrer">立即试用</a>
+    </div>
+    <div class="ai-detail-hero-art" aria-hidden="true">
+      <div class="ai-detail-hero-composition">
+
+      <div class="float-card fc1"><b>政策依据自动标注</b>关联法规条款 · 有据可查</div>
+
+      <div class="float-card fc2">
+
+        <b>风险分级预警</b>
+
+        <span class="dot dot-high"></span>高风险&nbsp;
+
+        <span class="dot dot-mid"></span>中风险&nbsp;
+
+        <span class="dot dot-low"></span>低风险
+
+      </div>
+
+      <div class="float-card fc3"><b>审查报告一键输出</b>在线预览 · PDF 下载</div>
+
+      <div class="shield">
+
+        <svg viewBox="0 0 220 250" fill="none">
+
+          <defs>
+
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+
+              <stop offset="0" stop-color="#6ea0ff"/>
+
+              <stop offset="0.55" stop-color="#3d68e8"/>
+
+              <stop offset="1" stop-color="#2b50d9"/>
+
+            </linearGradient>
+
+          </defs>
+
+          <path d="M110 4 L206 38 V126 C206 188 166 226 110 246 C54 226 14 188 14 126 V38 Z" fill="url(#shieldGrad)"/>
+
+          <path d="M110 20 L192 49 V124 C192 175 160 207 110 229 C60 207 28 175 28 124 V49 Z" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+
+          <path d="M74 124 L100 150 L147 96" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+        </svg>
+
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+
+
+  <!-- 一、用户痛点 -->
+
+  <div class="section">
+
+   <div class="sec-inner">
+
+    <div class="sec-head">
+
+      <h2>招标文件编制中的五大<em>合规痛点</em></h2>
+
+      <div class="line"></div>
+
+    </div>
+
+    <div class="pain-grid">
+
+      <div class="pain-card">
+
+        <div class="pain-icon">
+
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5z" stroke="#4f7cff" stroke-width="1.8" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#4f7cff" stroke-width="1.8" stroke-linecap="round"/></svg>
+
+        </div>
+
+        <h3><span class="no">01</span>法规政策繁杂，人工难全面对标</h3>
+
+        <p>招标文件编制需对标《政府采购法》《招标投标法》及大量行业标准、地方政策与管理办法，法规条款分散、更新频繁、适用口径不一，人工难以逐条精准对照，稍有不慎便埋下合规隐患。</p>
+
+      </div>
+
+      <div class="pain-card">
+
+        <div class="pain-icon">
+
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#4f7cff" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="#4f7cff" stroke-width="2" stroke-linecap="round"/></svg>
+
+        </div>
+
+        <h3><span class="no">02</span>风险条款隐蔽，歧视性限制难识别</h3>
+
+        <p>限定特定行业业绩、不合理资质门槛、自由裁量权过大、技术参数倾向性、评审标准非量化等违规条款表述隐蔽、伪装性强，人工审查受经验与精力限制，极易遗漏，成为质疑、投诉乃至废标的导火索。</p>
+
+      </div>
+
+      <div class="pain-card">
+
+        <div class="pain-icon">
+
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#4f7cff" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="#4f7cff" stroke-width="1.8" stroke-linecap="round"/></svg>
+
+        </div>
+
+        <h3><span class="no">03</span>逐页核查耗时长，编制效率低</h3>
+
+        <p>一份招标文件动辄上百页，技术需求、评审标准、资格条件、付款方式、合同条款及相关政策落实情况均需逐项核对，人工逐页翻阅耗时数小时甚至数天，占用大量业务精力。</p>
+
+      </div>
+
+      <div class="row2">
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5l7 7-7 7M13 19h7" stroke="#4f7cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </div>
+
+          <h3><span class="no">04</span>问题定位与整改缺依据，反复返工</h3>
+
+          <p>风险条款被发现后，往往缺乏明确的政策依据与可直接落地的修改方案，编制人员只能凭经验反复调整，既拉长文件编制周期，也容易出现整改不到位、问题重复出现的情况。</p>
+
+        </div>
+
+        <div class="pain-card">
+
+          <div class="pain-icon">
+
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="#4f7cff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h7M9 16h7" stroke="#4f7cff" stroke-width="1.8" stroke-linecap="round"/></svg>
+
+          </div>
+
+          <h3><span class="no">05</span>合规留痕不足，审计追溯难</h3>
+
+          <p>招标文件审查多依赖线下沟通与口头反馈，缺少结构化、可存档的检测记录，后续面对质疑答复、投诉处理、审计核查与监管检查时，难以提供完整客观的举证材料。</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+   </div>
+
+  </div>
+
+
+
+  <!-- 二、服务内容（深色横幅） -->
+
+  <div class="service-band">
+
+   <div class="sec-inner">
+
+    <div class="sec-head">
+
+      <h2>全流程覆盖的四项智能<em>检测服务</em></h2>
+
+      <div class="line"></div>
+
+      <div class="sub">规则为核心 · 算法为驱动 · 全流程自动化检测</div>
+
+    </div>
+
+    <div class="svc-grid">
+
+      <div class="svc-card">
+
+        <div class="svc-top"><div class="svc-num">1</div><h3>全维度合规智能检测</h3></div>
+
+        <p>以政府采购法、招投标法、行业标准为模型底座，构建以规则为核心、以算法为驱动的自动化检测体系，对招标文件的技术需求、评审标准、资格条件、付款方式、合同条款及相关政策落实情况开展全维度合规审查。</p>
+
+        <span class="svc-tag">AI 大模型 + 法规规则库</span>
+
+      </div>
+
+      <div class="svc-card">
+
+        <div class="svc-top"><div class="svc-num">2</div><h3>高风险条款精准识别与依据标注</h3></div>
+
+        <p>一键上传招标文件，自动识别限定特定行业业绩、不合理资质门槛、自由裁量权过大、条款歧义、歧视性限制、评审非量化等高风险条款，同步标注对应政策依据，从源头规避合规红线。</p>
+
+        <span class="svc-tag">识别即标注 · 有据可依</span>
+
+      </div>
+
+      <div class="svc-card">
+
+        <div class="svc-top"><div class="svc-num">3</div><h3>风险分级预警与原文定位</h3></div>
+
+        <p>对检测结果按高 / 中 / 低风险分级，直接定位问题条款所在页码与原文，同时说明违规影响，让风险点一目了然，大幅降低人工逐页核查的成本与疏漏。</p>
+
+        <span class="svc-tag">高 / 中 / 低三级预警</span>
+
+      </div>
+
+      <div class="svc-card">
+
+        <div class="svc-top"><div class="svc-num">4</div><h3>一键优化建议与检测报告输出</h3></div>
+
+        <p>针对识别出的每一项风险，给出明确、可直接修改的优化方案（如调整业绩要求、修正评分标准、规范资质条款），并自动生成含项目信息、风险清单、政策依据、优化建议的结构化检测报告，支持下载存档。</p>
+
+        <span class="svc-tag">《采购文件审查报告》</span>
+
+      </div>
+
+    </div>
+
+   </div>
+
+  </div>
+
+
+
+  <!-- 三、用户价值 -->
+
+  <div class="section">
+
+   <div class="sec-inner">
+
+    <div class="sec-head">
+
+      <h2>从合规把控到审计留痕的五重<em>价值</em></h2>
+
+      <div class="line"></div>
+
+    </div>
+
+    <div class="value-list">
+
+      <div class="value-item">
+
+        <div class="value-no">1</div>
+
+        <div class="value-body">
+
+          <h3>法规精准对标，合规源头把控</h3>
+
+          <p>内置政府采购法、招标投标法及行业标准规则库，招标文件上传即可完成全维度合规对标，替代人工逐条翻阅法规，避免条款适用错误、政策遗漏造成的合规隐患。</p>
+
+        </div>
+
+      </div>
+
+      <div class="value-item">
+
+        <div class="value-no">2</div>
+
+        <div class="value-body">
+
+          <h3>隐蔽风险穿透，质疑源头拦截</h3>
+
+          <p>对限定特定行业业绩、资质门槛不合理、自由裁量权过大、技术参数倾向性、评审标准非量化等隐蔽违规条款自动识别，在文件发布前完成整改，从源头降低质疑、投诉乃至废标风险。</p>
+
+        </div>
+
+      </div>
+
+      <div class="value-item">
+
+        <div class="value-no">3</div>
+
+        <div class="value-body">
+
+          <h3>审查效率倍增，编制周期缩短</h3>
+
+          <p>上百页文件的全维度核查由数小时甚至数天压缩至分钟级，编制人员从逐页翻查中解放出来，集中精力研判关键条款，项目从编制到发布的周期明显缩短。</p>
+
+        </div>
+
+      </div>
+
+      <div class="value-item">
+
+        <div class="value-no">4</div>
+
+        <div class="value-body">
+
+          <h3>整改建议落地，修改一次到位</h3>
+
+          <p>每项风险均给出可直接套用的修改方案与参考表述，并支持修改后重复触发审查、验证整改效果，避免凭经验反复调整与同类问题反复出现。</p>
+
+        </div>
+
+      </div>
+
+      <div class="value-item">
+
+        <div class="value-no">5</div>
+
+        <div class="value-body">
+
+          <h3>审查全程留痕，审计举证有据</h3>
+
+          <p>自动沉淀结构化审查报告，完整记录项目信息、风险清单、政策依据与优化建议，可直接下载存档，在质疑答复、投诉处理、审计核查与监管检查中形成完整客观的举证材料。</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+   </div>
+
+  </div>
+
+
+
+  <!-- 底部 CTA -->
+
+  <div class="cta-band">
+
+    <div>
+
+      <h3>上传招标文件，分钟级完成全维度合规体检</h3>
+
+      <p>从风险识别到整改建议，从政策依据到审查报告，一站式守护采购合规</p>
+
+    </div>
+
+    <a class="btn-primary" href="https://www.djzcai.com/service-marketplace" target="_blank" rel="noopener noreferrer">立即试用</a>
+
+  </div>
+
+
+
+  <!-- 页脚 -->
+
+  <div class="footer">
+
+   <div class="sec-inner">
+
+    <div class="logo">
+
+      <img class="logo-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAg9ElEQVR4nO19CZQdV3nm/99b9ZZ+rZZam7V4IcGGINmQxQYm4EgeMj4xhDAsbYKxDQJjM2QOmMw5zMyZybQ6ZxJIGA7JYGMjDMR4TA7qk5iAGbxhSbYH4yQ2BFsySWQTWZZkbZbVy1tquf+c/9Z2a+t+LbWsFqlfqn7vVd26dau++6/3v7cAKqqooooqqqii00GYfG6Q55/flPxj9+6OD7DDBwA6La2qaJ4B3rDBWvbC4qbldprKt4Unnc6x4WNtePxxd/4uVdFp5uARAb/2rNC/Hv9FBTCuKg6uqKKKKqqooooqqqiiiiqqqKKKKqqooooqqqiiiir6V07RaNLPDxHh6GbAXesBD+0E3LgxX2T7doCV64HW7QQa2wwEiD+3495nPMCjoyS2A+hhzh1j4AOcAFikO4XcDgAbAdTYGPJQ6c8F4ZkM6o7N4Ge578NfpqVgw9nKh7WgYBUiDBP5LQEoQQhXIEwBwovoeweVZe0TA/D8livxeME1rF3rgcZHQJ3JHH5GATyydasEGIHxK5HTiTRt+krnFwU0fp1IXUoEvwoAv4Aollk1ACEBMLzD6FMTASgfwHOIufewEPAsoHgCEH4AAI9u+SA+k+1QEEgJNTbGZ585gJ8RAI+MbJXr1o1QJDo/dBud5yv/nQj4TiB6vd2UDQaQQfM9APJ1MooPmOSUofk3+BCIKIREkBbojUs7XegBqicRxHYh4AEJ8Pc3fwCPptqzlXTumtbhC1ycL2iAmXPYWIo49povOW9GIT8KCn7HbopFygPwHQIi30cEIgZN4xf+h5AiLjYr18eJdBdA0D1CnyuEZO6XNoCu34XDBPB3SP73wZbboQ1PbrkB3az+XqjifMECvGF0m7Vj7DKPv191q/MbAuV/RhRvtWwAt6tB9RiQkBMTLI07wuhvWDBzINUBku7A/UTDzqALaQkRiXu3o4/8EyA8gggPSAt+8MWrcU+Wu9ft1JUtCHGOC5FrI9dl5KbO+TVpjaGwrmIR6nRc5jIFmAHVQCx7Q5gCvKBcIdjmHg14wOGIlmUjyFrQBbwutAHhx4CwTQh4UHXg8S03pA22DaNksUu2dQQUngbuXlAAc++PxPF7b3Z+XwgxatfkkNNmawj5AckiIPX3LNwFYhkzdxv1kdm529xDDLaKxXk90N++C6BcOACgHgMUDwDBQ6v3wE5TRxMRbn6ZxfmCAZh7+o4x9Eb+rH2urNW+bNfl5U7HB/I9PzCFDDL1q/5dDiRmECsvV1xv9pysOGeJwrY4SxWLxbkNgIKljSJEsYsIHpYszuvw6M1X4f5ycX5qjDVcSOC++3913mI17TukLVe7nZ4HgDItios4DGfnVCgo1484n013G1IgICIkrUJYxVhWDYEBZyHvdtUkIjyBIB6UAh5sIvzoc9fidJHvPZ/iHBcKuO/6fO+Dli1vY3PG9xyP9V3QQG4i5bgrLZZLxDSUgZ0pVQBk+lrJjtklR95Y42JCBta5YHHuAPg+7EVQj6IQD5CCh7dswp/mbJF54GpcCOC+83PdG2sD9c97PYeY2D9NNTD3cFP+bP57ZifOKJaDP6WcmuN07YHl6i2XCHlxjgBS2gIZcC7jtJWPUjwJCDvAh+8LCx679Vo8BPNAeLrBfcfnujfWW/XPO+2eD0RCCHZlA+c0bmCB4ZMcC4qXgZ0FfGajay66O5AsMxlq8deU3o4OkELthROzd8r3BoKXXBdu/vIm+IPNmwFPhpPxdIL79s9OfaA+0PoLr+d4QEpGT6tc7KW5Ku4GKRDyuhNLuHtmsVxumRe3cQ6Wee76KXEOVl1YvgOO3YRVt7wfj2nmP0GdrPXcaXCFvLd9enKjtOtfcXuOT74vkTmX2BgN44uxZAv/mIhSUCbalSJ+DmaAEsum0EVBrNTJJa02rh/CnW+jUTbg7aRTmKenVHR82SD0BiAIlOL4miLYdcSGCX2zJ2Fwxbru5SA2HNjPfednps+W9fo3iUD6HJBik5HvigcB9GfwXQswc+Murr+HZaJ/xvFUeYrqisqHEQuzXOp3Uq8uR8WbbqO+bubacfvCuuIyFN6Xwau5Nsf1KWkDEqlH+FmNjkLg+58gvYwcTHoQnkF+XHTvtGx7pdNu+0IIaXZms4cnIhhTAb/oa8KBRSxSxOKU2VXAsXGBmF2DP6U8VNT48JSwWUm9CXeHtxXfl8nPvs9PS2zjHzxGfTL0snHwyFbQ3PtYffIPrIHGbzjtNrtCMtW7i7gmiADpMjHnGBiYHBhzd8zZlOxPlYnqNjkrrLeQa6NywaYvnWtjgcQwj6t0OX11876C/QRCyF7b7wiEH0KYgHAyz/1lMbJGRkiOj6N/+ad7r7Nt+HvlKwRSmXhysX+aamShK5IxamY0hDB3rfy1kxOK3R7znLzxl7XoC69dYMGHx3y7IaXb9R/7+n+w3ngyxtXLzMHjoWXk3oSyZinlB6MJhVyQ1V/p42kOzHCNoY9TOg4y9Zp6u0xyZPRmWZnUpvJSAEyuNa6fuw9tHxBxtF0BPcTnbdh8cvr3ZdHB0QDC5X/cfq/dbL3Z6Uz7kWiOKbSMI0pbt1kLNtRhGf2qB3MN3anrwOBAsSFtVphyujKWb/ZMg01TbUr0rGk7mHq4/L7iEoITFgSB1r88CgUnSadeRBPh9VvAevbI9JOW3XiV73UIQYhy/zT6wHL/NNPyIt+zeOSI0gGHQv80LUwL25gtN2tcO9mRUjcpxImEtFD5/gRZ1iv/8gY8suBFNAc0uIHPHJq60mq0Xu06HcXmYeI6zCQmi8V0zs1JuxiJO1QoTiEwaqDEFcuoCabU9XMiP7n2nMQ5/1M5V0wJS3fCJxhcnQc2DwMOp1RE74DNihv6EE39vvL5kYd6KeKcEAwweSvaYchVLlUYkIgkdXxOovTiYARTRkbrWIgpTmMJmRbnyXVDsDXXZUWD6eqk1UmKtQ13KDa0jPvX1UsAX+EO/hGmAp/0YMMp42CdmDY2ph4Wk2+Stcavur02d16Z56wiYykKeMxmhBnlMlybuFSUlhaRFCipNzivgAuLXKG4DTNIoYzLxJS00ZAIAMJztDu1Y77078tiZCmATVLn27BQQsFSJ77RaGQmdytRQCJrCOUDHGa5gGvzAUim6Eh/pofJ7lhqEwUGlGlF5bk78tWjconRlcgGDuMJyxZu1zlqQ+1x3q8zPuaBThEHk86EfP3okSEi+m2v1+Mbk0WBBrOXFwYkspyT4S5llJ0paKGydaW42wi05M7LhBuN46b+zoZQTT0/k42h1QSREjZy//i7Oz+BE/Olf08ZwBy14s+6aFwq64MrfK/H9x+NjpUaIkF0xzBsCsVk/FBiIPWZM4l8KohZqwxQqc6WgJ03wvLx7RTYpcZiuaGmg1zM3Qqj8OS84XJKRDRP+uJPUuoKNpoVgBIUNFobLhmRqykWX4mJEx/Ie5BG5Mjs6JoLUvFdTBk5iZzV6iEqZ5yTvnZURyKmU6X0eabfHY5Nm7UUxbYNOR/ulW5PgY/w0Hzq3+Qq807BeN6bRid+bNVar/WdaZXK0kj5sJHPmwk0zOafFpXrJ9wImXIFg/Ezp/mkGlPSRvOcfAJ+pk4lZU0oz9nvHK9fcPcYtou63MIR0XoeD9Kl//3Fs4no1Z7b0Z26SOwy8WfPI/AUP9gCcVZmQZcMJswqTiF9fX7Gnvbggq3QP89ZvjPXG4rdjGWe+N0p3a2IWP8qoMcY3GBazPyl0847wCPrg37pWnK9rA3Wle/x/ekWmy4Lk+MxuACrFysYqBFMdoPQXj86LjHC0uOu2Q6hSgAXSPra0z2Eph185/YwpfX2LAEZrYp4YJsAw+BFBG5RsCU1IhYa1vqaKghPRuptwergqIHo0YVQkxxt0zMRTK3CD9fxAYYHCD7xli6sX+NB20H4xt/W4XtP1aAZppqaOjYR4EZWsnHdRC+HT90oS4YrFonf4x2ENUsUXHVJBy5a68LeYxK+9HALjkwJsGVabRYr1vCDDQwJ8FJTwECPoOkSCLaaBIAvOAcnDGWaY8NG6wlA8owNUP7D0fCgdoTniU6ZH6xAXBD18MQQCg0LziT0ED5yaQc2vsqBw1MCljDY/7YDe44K2LXfgmaNe3tBtqMZfaJywKM9ZGgzKQC6biAlrriwp8FdNqg0F7/xFxz9+dn7BsEW6diZtp1KjDCpAJ46rwb7llka4EUdBcPTCpZMK/295gXWJSdbKT01zuw8pCy7ITyn+7PmdGsX7wnmMy1ggFfuGg8xVecqHj7T2aJxbFJ/8OzOugWwZrGCiW6gJXouQL0JcO6wgh/vBWhGLpE+r9iKDfaZozdBKJEKAg0SAaa6COct8+FDb+rAJa9woeMiTHSCulk9sKqwZKRCTEs6b6zpaymAjoVwbFBA3SPwJcDRIQFHFgvNxU2HYIgBn1KweFpBq0dgR2pAczcosFGQS387PgauOXVnYQJMJMaDqZgsmlco34sBzsaXGDw/nO9pYsjGVtb3jCArG4aLuCKQzlEqa3AyQ8PXYO588wUO3PiWtta5DGx0bRbJixoED/1zDXouglUPDaJYNKR7FoWNtRTBZFOAz/OLQ8NChotIaCllAxyqCzi4ROqyzR7B4raCJVMEQ20FAw6B5QLYHfxrPutHB8iCrQQwjyDPH8BB9EWDy5GY7/aODfHAfhREKA835imOHsUxweAj0aeZUGKOs83jBD0PYeWQD7+3sa3BnOqhFtdc1VCT4NCkgC8/0oIHnq5Dw1ZawuiukW1kdpBEAUwM8m2DDtOZrj1LEsHWZdDddfluHaDdlHBgKYDlE7S6Si7pKeisra0Y3EbLd1+GR+JnyTQPMxvmB2A27a9Ev343XdZ7Bfy/u/83EA1jA3MgJUhpxjbJcJtMqzPgxUR3xw5ECXdluVsgQMcFuHCNB0uaBBPdANxIWtz1ozrc9aMGHJgQ0Io4V9djREGKAi08fVQATLVQcy8fLQuWRM1lsY0stkKdPDUgcLKlyLKtm+yuv3n4Xv//kuPf9tLb8WHzucJpdZO2kcWNGPiO9ymJ6hZYDy6s3s92sNQpLKWjQvlcCSYzqS7ld2ZdoaItFco0Qp4E0LAT1CkE3lMITzxnw54XBdStsDMV+d3ar03HuZl7ezZCt4Fa/DK39rPpeWkQBOZtn6DuAYqOqwTJ5bImrpU1+6Hl9/jfGv6b3noNbrhcxOkBmMG9DL2h73oftZbLP2Hpx9EKe8InUoGtYgbhs7nGJpkeSWHHKAjqZwfZk0GHBAjFoxyC4JnDEjzWj6HJx4zEunjs7VPwh78zBctbbE0HbJjyu7OdMvzki0wPICgr0MXsB57IxmALACE8h3DS8UXPVaIm3mHVrcdWftv5qAaZWGRnRd6pBjgC927vBlmXt8gpIEFk86EfPn+Oo4B6uvkpoPLAZSmKSkUgacwz5QsjWyES2WCHrwAaFsFT+yTc/3QNlg8mgQv+nGTj63wX/uy9k/C6sz1o94JBx/R4cibQEtY9PRjoWcHGYl/bDGV5PjmgFEACJ3u+cFVLLrJvWfkd98+1bcMDODm9dqoADsFddpdzg92Ut4qu5wmfF6KiQX1sXGuaSV19QbgvygtmMRlFtaLj0b6EK7MjQrMkAoQi3eRuRWwpE3zhwQbc8WgdGlbAvQw+X48taja23ntJNwQ3bwuY12ZRxEGMTisQzwEXlojl1H7IH4Psd73oiBTKJ5joefaQ9fHVf9O7WXPy9rlnWc4dYNYJl6G38q7uv5eL7Ftl1/OFrwQ7/NJXQ+dOw6IQsaOEQg+FxdwXfrKY7LqgDR42bPhBs5/KFu7RKXZfyvVsburKDHFjMsZ7o0SDm7Y14FN/NQC7D0kdXIlMKNcDWFTnvPPi2LaKE9dZLBD0GgAeL9+gCkAyt7L94TGZ7QTxOXp0xoKXeq49VPvYmrva/4mf+1x18twAZvN9BNSau9rniJr8mux5JDyfU4mQ8z0l0GLV7i7jogrgeeI9AeW4kOnW7TbsPiRgcZOgYQN84zEbHvuZCLmrPL6c14sFOjkbu1ZBrxtqciBFwie3tuCrj9T18eEWQd0GuH+XrTuezv4wZzOYHSeIG0NngH2jAGCZEbf8u2if+RltWCCugzIhNytlwaTjWXX7T8/+jvP6uRpec3OTeCABUeFdnc/ZDWuJmuh6IHjOOvdqj7BWt8HvruX3WxLS7kAHJ6dHbg7Lb7Zaf3pAwPW3N+CisxUcm0bYdYCt2Yxu1m5uOFoR7TAoDltGP1K2OebCjWxo8cAGS43bHqnDo89a8MvnePAvRyQ88ZwVi+40ZaNaBL1BDLkve81ESuXIdPFmCgTENxYMMvMyYMK2Bbq929ZtpYt37QSv3yHF/gEOfbJz73J+DWr4Hpjq+RLBChad0eQLGy3q4it1QiXCLuW7QYgjckwNG8EPXZe2A7DjH6X2TfnhMuVi0Nk7NwYPCp9SnDNFcQgzaEJwILKmWXL880EBO/fVwZIB8Dr1JDvYa7jEPGLk8ZpZ7P/yCJJxPNvMmW4hWyYX6TNulQNk1Ol49tDARZ2J7tUw1vzqhm1k7biMgZ7nQIcA72Oy1kS/5/JSC0mDWJ/oRazgIv7tEe0UvUlPIFpaRidh9oAQNadwDayHmSKDKxu6yiRBpAIZZhKfPmbMRMQ8b6VA83zUEoM7VmS5Bycmll/QcEMS+AG4xDPyZ4szZTk1+32288yWs+zs+SSU/8mRrXT7+EZeWXe+dDCb51eif9a91JKK3opdrW+FaRRIzmjX0y7Ur/Apg8f3PAukngFZZ10WG1qJAZPoTgaat2JjyRwwTw5mfV8z0DGj7qa0seYTgauvb1jd2Xwt02VSBC67RziLAWUaWEUWdT/nGZtk/un2yGo0LvyJ3XmD7tl96OL+AB4Pyi2amrjIsmurhNMjSby6X2AFhp9C9Fz+/tpX3Tmx/PEtF7sE+AOQ9RCjmRPpSi3jzDnZfOdsGTNAoWZIBICSAEZucprZ2XjslyNgg5HvmnWLMm7QPG9ISlk1ybHwtzEeG1bMnhzQF8BRRTWQr7FrFvcmPwY32tiSdnvKrjeHLVtcHAgVcR8pvdZIKqOjDOxsmks2TbV46yfNB4pTdEvOSQIm+Xo5ckXN0D3SIBtbaHTlNrNc9pyZtmxZFtO8epjyf53x2LF99tzpOelgJLWGZQLHIYvMIM7v5dXePAGXA+A9VuOFbc708eMorMWkvGAcLz6N0jquQO8Elu/MgwnZrMXYqg6NJTLKxCowsoxinZs2D0zL3DTUWP+qJgKv4MXGVlw49RBKHp65f1bbt6wsIbosJfGV533tZ409m7A72wS1OfnBkrDBAKc4N8XFJITjgVTeW9eNUu2pT686SAT3od1i1cXqLpWPnIjATBJbGefmxHlRXWlxrgxOTItlY1PlgxmpmDRvdpByNBeRnAtm9LUV1Q0oPJe/L1vSWqTjDbPRnAC2lN/RTnwonuPGh5vF99FtK7vWfHX9Ncf0DHUCvEMpnxcVCWYVZkOBhYBnRGR2PpEpnjMglotqCsqp4thy8YyL9Pwh/V0m4pOfgylCZeZ7tGFcvlwcZ4/pZ5wT2Zzv5bMh21RgD2pQNs+sh+cEMCI+r0OSoYER3GDQkOi7IFJ2rcYVX61Fx/nL7/O7k/+I1gCnzvIz1k+xKP01p+8y3D1rdmNBKisYx8OfuVTWHODZ9T6MevVDi42edAc3f2O4pY2k/rhXlpzPYOl9vBCm7/aFXV+FVh4O8qyER7ug0+YGyEAsZ8U1gEUkYXoaLBTv+Tdfn1y5+xPYI8QvgmzorNIUV8xmLGVcpxDuzGBCyTykAu5WJZxdZD3nRHO48U0E3GVIMcPgjDt+uD8+nmKI5NOsR5TUGdetYw3Ix5xao9WZN4DHrxzR1pq0Jnai23uel1FlTpWkDJDDT2Z0z/HqrcXDYDvX6gpa1u1e58X9KGu8dEOg8bKAxJxjPvDZRHlUJi0FdFcoFfmU4dLwe1x/yfWjupwgLTZIgw1FdGj0xZZvJL4jK7g0Jh1yaSSWC61tQw1ogAWfM+G5nWP6Rnnx9JMFmG+Hl9j/4ZXndiTA3bV6k90ElefgxNiCbpvV1X9cd9PBwWf/ZOlxQvoMWC1ULKUzboiGqpBjZnBtSgHPDDqoWUR5EZgZ7o79af7XAxB+xGGJuDZFdf8GmDmw0IexBSw6bf6+9/Erlx7vZxW8vnXwxs0bNRfXCG6BzpSSCHoFs6JNG1u9tmq0hs9bsRiv4/O8mnub33nxp2i1BCm9XJ9h0JicU6JfQ7YsDEYUGVaF4hzSFnLqOuVDkLG45nWOejzXJpgZURyRirhupoiVUWYuG4GyrBoHmfQc4g3bZh8f7hvgMUTFebsPXrX0J+B0v9EYWCKE8r3UzRi6xGKftzNJlmX9l0tuP77s+c+f2yFUnwydjATg3BSPjFWccnuy4JcMFWa4likNdqiTU4uTpZchNMOjqQQEXrp/Moi7z5q1ASeQ2TFzRgii4neRqO/F7+ibheZkRY/vBILRUVEj+BS1jx+x7TpnHigjXGluApyuqg8MnbUYO6N8/p4vrrnH7x7/OtaXWIp8L+LK2D/NhhuL/ONCbs0YalkdrwrKZy348B5nVRVA4L4YRa0yXJr9XlSm6HhZ7DrNNMq2bKGmJ16gabqf27pj80Z/fgf8x1CNrF+P916z8gA6nastFGgJi32zQB8bVqEW1YhCTb7k1xrNj/27rx94g65jaetGvzuxB+SARcrnyQ/pZQJzenAG/ZmNLReBAhkgZwi0lEmOlDQQAL2XCNQ0c3FecuWAKwOtRPKVinWllN0Y5OSKr/zguhWTbBP1swrACWXqRVMsfutr+95vNwfv4KnpvtuLl+E3qycOkDdawne7T/rDyy+5563YO+ej+y4FMbAdlEtAPrt1qfHxoncn5BpctDZVUVksOy85UH5to+Z4fBKAPIDWWQDD5wciez7nAxZEbHmPQn75g/KPo+v80v3XrDocNpZOSdIdg8s96J5Na+9UvakrBOCB5uCwxaEqocgLXCjmYgUWoFDtSb/RHLrIOnTgs3z+3lvXPkxO+0asLZaK5yEWjAqljbDiQYrsOh7p0aMSN8fk8Ex4Uj/KIvEfR9+CSBibNtOHAJxjpOcyxT5vxs/taxhwpnyt5LtfbywS4Hr/7f5rVx8a4dG9PtfwwPl4O9nb/uK5tTW79WkkutpqtNDrtUF5+v0L0dtDOIrqW7Vmw+lMXv3tTWvv5PPXXLf/z+XA8o+r7lGXc+6CFqX4qw8O64Nrs1xYVE/unHR58zL8yXq91gRYcyHfGoOfrPFjDHPkuDFqs05DMvg1Gggxywcv31NubdEy25k8eve915z19rlOUDtp4WJe8N23H74YLflh8L0rUIjzLJ4uqFduYLnGeTIC3M7kpFRw8TefXbGbdfqajxz4P6Kx9P2qxyCjXfzQ02jMizjHDPyFgKeXX0hdl7MvXYDBZQCrX82aJshqiFaun+3RZkuYo2AJ2Mq1BxbbXrezE2Hy0u/+01ePw+bNc3qh9fxoD35BIwCyK8U/r//SvoGJRbV1vg+/hJ63BgXaIMQUeWoPWfLpTtvZe/f1azo6UD6GtPq6F74hmkt/V3WOujwxIsdtqS8zvFjD0K/pc2bSyRG3YR/lDAregqlforF4pVJrLpDsxYDvur4Q4RvaTpDCFCevNjhse9320+7U1OX3XH/O8yfyqh08lW8LnZX4iQQgq1UfObhF1Bd/hHrH/GAt6WhyZ/8cZnykzsHob2mnKQeyTOQna0ArD8SgtWjx1PGzL1C+1Rxe6kwd4/tn01H0b0rpfUz8pjerNrgUvPbE96ePH7vq/o+df2iUSEQMdNoAjokIR8bHxaGdKxA2box3rzwMlH/nLiGMhiB/eP//QHtwDFQXyHd8RCFn5drU73LAMbevH3FeIEmShAW2zHzZGLZI9f7lpf3td2x4F016fnOLZdV+k3wP3N60ntgfvfY2rj2dpKDtQ51ygMKqDQyB53Q6ylef+dbuL/xPXg7yZF6SdWoAnjMRwggInvKy6kP7301WbYuQjaXkHOe00PD1dlGaRj+vw8mI24I3jiZzf2eQAjl9H/zSXIYoZXMpUG/y3l73wKbntqw7EJV7z51HfxcAbkQh3yDtOvhuDxRvPB1FzxgO0k04p0lIC4Td4PfYgtedbgPiuKN6f/rta9bsiucincSqdwsE4JA2bLNgx2Xeimv3vFLUBm7FWus3yZ3iV3t6epQsRNcUp/qjrzWucBajKzqUl8dxHZyrxGP+9SFJvuMAeX/4zBeW/5EuNEKStgbvPYoAGbnzxQ0I/rtI0UZS6nxh2QOCX6nCaUfKB9/pcuFDIMRPUIp70PG+9c0PnqVfLz9fyzksLICZRkgyJ/PXs647+HuAchTtgRXU48ET5UEIdJkhlP4NJfrUKDeD7g7268QwxWN0aA1IlDUgr/N9n7xPPXfzyicCO2IzsiiNb6EAnPffceRsn9y1pGgpCbTQxzZJ+yA1cO+4HhlKzp3PV8cvPICjOVDhS6KXXvvcWqs+8F8R6MPCbjWUM8ERHRbd4fysrG4s4doZXawiMU3xaxRErSVQ1hnYnQTqj/bctOwvdSEOF4ZvKS8iBuvQzu0Yvcm8jFjH8vqUG0/Ba2YXJsAF3Lxq0/51JK2PA8D7RG1wiPwekNtmEPxwkUhedQP7dnOgUJxHS8CwvSNFrRXYUn7vHwDgZpz+yR17br+sa1r//d7K6Oio2LV+PQKMxPs0p4YdGU4RLWyA41kVgQHGP1dfv+9cpWrvA6D3AYrXCXuALW4GgT2WaKG5gCkpNGWiSVGJnxwFnPhANNmJxS8Ki4Mz/IKYqUkAeT+Cun3v0eXfja5vdrozgRY+wKbY3gWYPFzClR86+EYU8goAeguAfxHK5iLWkfooRyCIV/nhFRDCaCkf0IDzogmSuTSS8kBem8/Zh0L+kAC/hwLv23/Lsr3x9TWw3HlO/WvZ/3UCHNHoqIDtGwVb2+bu5ddPrRY0xQvxvhaBXgMEr2A7jYCWAEETgexwjTQHANsIcAxB7APEZ1DQU0TyH3xbPX34i2dN5TvVmQfsmQtwQggjWwWsG0EY45l2xQCc94GfNV4CaAzUaxZ2iLqq4a5yXujuGr/QKayVOfXQdoSN25VpGVe0EHQ1g8Ov8mF/OlpMbOYOEpTnjb+f4Eo2C5l+7m4oT1Ryj2emyK2ooooqqqiiiiqqqKKKKqqooooqqqiiiiqqqKKKKqqooooqqqiiiiqqqKKKKqoIThv9fzAC09JyxfzZAAAAAElFTkSuQmCC" alt="大家智采AI生态智脑体">
+
+      <div>大家智采AI生态智脑体<small>智能采购服务平台</small></div>
+
+    </div>
+
+    <div class="footer-right">
+
+      招标文件风险检测服务 · 产品详情<br>
+
+      © 2026 大家智采AI生态智脑体 版权所有
+
+    </div>
+
+   </div>
+
+  </div>
+
+
+
+</div>
+
+</body>
+
+</html>
+

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+<title>投标文件交叉比对功能界面示意</title>
+<g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">
+<rect x="0" y="0" width="640" height="400" rx="0" fill="#eef2f8"/>
+<rect x="16" y="16" width="608" height="368" rx="9" fill="#fff" stroke="#dce4ef"/>
+<rect x="17" y="68" width="606" height="315" rx="0" fill="#f7f9fc"/>
+<rect x="32" y="31" width="26" height="26" rx="6" fill="#2464d8"/>
+<path d="M39 38h12M39 43h12M39 48h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<text x="69" y="51" font-size="20" fill="#24334a" font-weight="600">投标文件交叉比对</text>
+<text x="548" y="49" font-size="13" fill="#94a3b8" font-weight="400">功能示意</text>
+<path d="M17 68H623" stroke="#e6ebf2" stroke-width="1"/>
+<text x="34" y="94" font-size="15" fill="#2563c4" font-weight="600">内容比对</text>
+<path d="M33 106H116" stroke="#2865ce" stroke-width="2"/>
+<rect x="512" y="79" width="94" height="27" rx="4" fill="#2464d8"/>
+<text x="529" y="98" font-size="14" fill="#fff" font-weight="500">查看报告</text>
+<text x="145" y="94" font-size="14" fill="#97a2b1" font-weight="400">文档属性</text>
+<text x="235" y="94" font-size="14" fill="#97a2b1" font-weight="400">异常线索</text>
+<rect x="32" y="122" width="280" height="207" rx="5" fill="#fff" stroke="#e4eaf2"/>
+<rect x="33" y="123" width="278" height="35" rx="4" fill="#f1f5fb"/>
+<text x="47" y="146" font-size="15" fill="#465b78" font-weight="600">供应商 A · 技术方案</text>
+<text x="48" y="184" font-size="15" fill="#334155" font-weight="600">一、现场实施与服务方案</text>
+<text x="48" y="211" font-size="14" fill="#8190a4" font-weight="400">根据项目需求安排实施人员，</text>
+<rect x="45" y="225" width="252" height="29" rx="3" fill="#fff4d9"/>
+<text x="52" y="245" font-size="15" fill="#a47628" font-weight="500">建立项目服务响应机制</text>
+<text x="48" y="279" font-size="14" fill="#8190a4" font-weight="400">明确实施进度与人员分工，</text>
+<text x="48" y="305" font-size="14" fill="#8190a4" font-weight="400">保障项目按计划有序交付。</text>
+<rect x="328" y="122" width="280" height="207" rx="5" fill="#fff" stroke="#e4eaf2"/>
+<rect x="329" y="123" width="278" height="35" rx="4" fill="#f1f5fb"/>
+<text x="343" y="146" font-size="15" fill="#465b78" font-weight="600">供应商 B · 技术方案</text>
+<text x="344" y="184" font-size="15" fill="#334155" font-weight="600">一、现场实施与服务方案</text>
+<text x="344" y="211" font-size="14" fill="#8190a4" font-weight="400">根据项目需求安排实施人员，</text>
+<rect x="341" y="225" width="252" height="29" rx="3" fill="#fff4d9"/>
+<text x="348" y="245" font-size="15" fill="#a47628" font-weight="500">建立项目服务响应机制</text>
+<text x="344" y="279" font-size="14" fill="#8190a4" font-weight="400">明确实施进度与人员分工，</text>
+<text x="344" y="305" font-size="14" fill="#8190a4" font-weight="400">保障项目按计划有序交付。</text>
+<path d="M299 239H340" stroke="#caa961" stroke-width="2"/>
+<circle cx="320" cy="239" r="10" fill="#fff" stroke="#d2b168"/>
+<text x="314" y="244" font-size="16" fill="#bc943d" font-weight="400">↔</text>
+<rect x="32" y="342" width="576" height="27" rx="5" fill="#eaf2ff"/>
+<text x="47" y="361" font-size="14" fill="#3565a9" font-weight="500">相似片段定位</text>
+<text x="202" y="361" font-size="13" fill="#7187a6" font-weight="400">原文交叉核对</text>
+<text x="478" y="361" font-size="13" fill="#7187a6" font-weight="400">辅助人工复核</text>
+</g></svg>

@@ -1,0 +1,504 @@
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  #services #service-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
+    border: 0;
+  }
+
+  #services #service-tabs > button {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+    min-height: 60px;
+    padding: 9px 2px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--showroom-surface);
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  #services #service-tabs > button > span {
+    width: 19px;
+    height: 19px;
+  }
+
+  #services #service-tabs > button[aria-selected="true"] {
+    border-color: var(--showroom-accent);
+    background: #fff5f0;
+  }
+
+  #services #service-tabs > button[aria-selected="true"]::after {
+    content: none;
+  }
+
+  #services #service-panel {
+    --service-inset: 16px;
+    min-width: 0;
+  }
+
+  #services #service-panel :is(.competition-hero, .mall-showcase .mall-hero) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 22px var(--service-inset);
+    background: var(--showroom-surface);
+  }
+
+  #services #service-panel .mall-hero .mall-copy {
+    width: auto;
+    padding: 0;
+  }
+
+  #services #service-panel .service-banner > :is(img, .competition-art, .expert-draw-art) {
+    display: none;
+  }
+
+  #services #service-panel .service-banner h3 {
+    margin-bottom: 9px;
+    font-size: 24px;
+  }
+
+  #services #service-panel .service-banner p {
+    line-height: 1.75;
+  }
+
+  #services #service-panel .service-banner .service-banner-methods {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+    margin: 14px 0 16px;
+  }
+
+  #services #service-panel .service-banner-methods span {
+    padding: 3px 7px;
+  }
+
+  #services .competition-method-row {
+    display: contents;
+  }
+
+  #services #service-panel .service-banner-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #services #service-panel .service-banner-actions .button {
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+  }
+
+  #services .service-banner-actions > .button:first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  #services #service-panel .service-banner-actions > .button:only-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-inline: 16px;
+  }
+
+  #services #service-panel .competition-section,
+  #services #service-panel .mall-showcase :is(.mall-goods, .deal-board) {
+    margin-inline: var(--service-inset);
+    padding-block: 20px;
+  }
+
+  #services #service-panel .asset-rental-overview > .competition-section {
+    margin: 0;
+    padding: 20px var(--service-inset);
+  }
+
+  #services #service-panel :is(.expert-draw-content, .demand-intention-content, .resource-search-content) {
+    padding: 20px var(--service-inset);
+  }
+
+  #services .mall-subhead {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  #services #service-panel :is(.mall-subhead h3, .service-section-title, .demand-section-heading h3, .resource-search-section-head h3) {
+    font-size: 17px;
+  }
+
+  #services :is(.mall-subhead, .resource-search-section-head) p {
+    margin-top: 4px;
+  }
+
+  #services .category-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  #services .category-tabs button {
+    min-height: 38px;
+    padding: 5px 9px;
+  }
+
+  #services .goods-window {
+    overflow: visible;
+  }
+
+  #services .goods-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    will-change: auto;
+  }
+
+  #services .goods-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #services .goods-picture {
+    height: clamp(95px, 25vw, 164px);
+  }
+
+  #services .goods-picture > span {
+    top: 6px;
+    left: 6px;
+    padding: 2px 5px;
+  }
+
+  #services .goods-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 8px;
+  }
+
+  #services #service-panel .goods-content h4,
+  #services #service-panel .goods-content p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 0 0 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #services #service-panel .goods-content h4 {
+    min-height: 2.9em;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  #services .goods-price {
+    flex-wrap: wrap;
+    gap: 2px 4px;
+    margin-top: auto;
+  }
+
+  #services #service-panel .goods-price strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  #services .goods-price > .goods-sales-inline {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  #services .goods-bottom {
+    min-height: 0;
+    margin: 0;
+  }
+
+  #services .goods-bottom .demo-label:not(:empty) {
+    margin-top: 8px;
+  }
+
+  #services .live-deal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #services .live-deal {
+    gap: 7px;
+    padding-block: 5px;
+    font-size: 12px;
+  }
+
+  #services .live-deal-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.55;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #services .live-deal time {
+    padding-inline: 5px;
+  }
+
+  #services .live-deal-list.is-scrolling {
+    animation-name: showroom-mobile-deal-up;
+  }
+
+  /* The feed moves two items after each animation. */
+  @keyframes showroom-mobile-deal-up {
+    to { transform: translateY(-100px); }
+  }
+
+  #services :is(.competition-grid, .demand-survey-grid, .resource-search-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #services :is(.competition-card, .demand-survey-card, .expert-channel-card, .resource-search-card) {
+    padding: 12px;
+  }
+
+  #services #service-panel :is(.competition-card, .demand-survey-card) h4 {
+    height: auto;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  #services .competition-card .competition-key {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    gap: 7px;
+  }
+
+  #services .competition-card .competition-key dd {
+    margin-top: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #services .competition-card .competition-key .competition-deadline {
+    align-self: start;
+    gap: 0 3px;
+  }
+
+  #services .competition-deadline .competition-status {
+    margin-right: -13px;
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+
+  #services #service-panel .competition-card .competition-budget {
+    font-size: 16px;
+  }
+
+  #services .competition-card .competition-meta {
+    margin-top: 9px;
+    padding-block: 7px 0;
+  }
+
+  #services .competition-project-tabs {
+    gap: 12px;
+  }
+
+  #services .competition-project-tabs button {
+    min-height: 40px;
+  }
+
+  #services .competition-feed li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 3px 8px;
+  }
+
+  #services .competition-feed li strong {
+    grid-column: 1 / -1;
+  }
+
+  #services .competition-feed li :is(span, time) {
+    font-size: 12px;
+  }
+
+  #services #service-panel .choice-load-error {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px;
+  }
+
+  #services .asset-rental-project-card {
+    grid-template-rows: auto;
+    row-gap: 7px;
+  }
+
+  #services #service-panel .asset-rental-project-card h4 {
+    margin: 0;
+  }
+
+  #services .asset-rental-project-card .competition-key {
+    grid-template-rows: auto;
+  }
+
+  #services .asset-rental-project-card .asset-rental-unit-price.is-empty {
+    display: none;
+  }
+
+  #services .asset-rental-projects-heading {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  #services :is(.asset-rental-all-projects, .demand-section-actions a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  #services .demand-policy-links {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+
+  #services .demand-section-heading {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #services .demand-survey-org {
+    margin-bottom: 8px;
+  }
+
+  #services .demand-survey-budget {
+    padding-bottom: 8px;
+  }
+
+  #services .demand-survey-meta {
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    padding-top: 8px;
+  }
+
+  #services .intention-publications {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  #services .intention-list-heading,
+  #services .intention-notice-list {
+    padding-inline: 8px;
+  }
+
+  #services .intention-notice-row {
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  #services #service-panel .intention-notice-row a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #services .intention-list-heading > span:last-child,
+  #services .intention-notice-row time {
+    width: auto;
+  }
+
+  #services .demand-intention-note {
+    margin-top: 12px;
+  }
+
+  #services .expert-channel-grid {
+    gap: 10px;
+  }
+
+  #services .expert-library-service {
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px;
+  }
+
+  #services #service-panel .expert-library-copy h3 {
+    font-size: 19px;
+  }
+
+  #services .expert-library-contact {
+    padding-top: 12px;
+  }
+
+  #services .resource-search-form {
+    margin-top: 14px;
+  }
+
+  #services .resource-search-types {
+    gap: 4px 12px;
+    margin-bottom: 10px;
+  }
+
+  #services .resource-search-type {
+    font-size: 13px;
+  }
+
+  #services .resource-search-type span {
+    padding-block: 5px;
+  }
+
+  #services .resource-search-field {
+    height: 46px;
+  }
+
+  #services .resource-search-field-icon {
+    margin-left: 8px;
+  }
+
+  #services .resource-search-field input {
+    font-size: 16px;
+  }
+
+  #services .resource-search-field button {
+    width: auto;
+    padding-inline: 9px;
+  }
+
+  #services .resource-search-section-head {
+    margin-bottom: 12px;
+  }
+
+  #services .tender-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #services .tender-steps li {
+    padding: 10px 4px;
+    font-size: 13px;
+  }
+
+  #services .tender-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #services .tender-features article {
+    padding: 12px;
+  }
+
+  #services #service-panel :is(#tender-process, #expert-library-service) {
+    scroll-margin-top: 12px;
+  }
+
+  /* Keep the home feed compact with the full services linked above. */
+  #services .goods-track > .goods-card:nth-child(n + 5),
+  #services .competition-grid > .competition-card:nth-child(n + 4),
+  #services #service-choice .competition-feed > li:nth-child(n + 4),
+  #services .demand-survey-grid > .demand-survey-card:nth-child(n + 3),
+  #services .intention-notice-list > .intention-notice-row:nth-child(n + 4) {
+    display: none !important;
+  }
+}

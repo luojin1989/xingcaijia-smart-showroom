@@ -1,0 +1,320 @@
+/* 01 — A quiet shared palette and consistent page rhythm. */
+:root{
+ --showroom-ink:#292f38;
+ --showroom-body:#596371;
+ --showroom-muted:#7c8693;
+ --showroom-line:#e8ebef;
+ --showroom-surface:#f8f9fb;
+ --showroom-accent:#fd4f3e;
+ --showroom-accent-hover:#f34434;
+ --red:var(--showroom-accent);
+ --ink:var(--showroom-ink);
+ --muted:var(--showroom-muted);
+ --line:var(--showroom-line);
+ --shell-text:var(--showroom-ink);
+ --shell-muted:var(--showroom-body);
+ --shell-line:var(--showroom-line);
+ --shell-surface:var(--showroom-surface);
+ --shell-accent:var(--showroom-accent);
+}
+body{color:var(--showroom-ink);background:#fff;-webkit-font-smoothing:antialiased}
+:root{
+ --icon-red-bg:#fff0ed;--icon-red:#d65f51;
+ --icon-orange-bg:#fff3e6;--icon-orange:#c78031;
+ --icon-gold-bg:#fff8df;--icon-gold:#ae8a29;
+ --icon-green-bg:#eaf7ed;--icon-green:#4c996b;
+ --icon-cyan-bg:#e7f7f8;--icon-cyan:#38969d;
+ --icon-blue-bg:#edf3ff;--icon-blue:#5e86c8;
+ --icon-purple-bg:#f3edfc;--icon-purple:#9970bd;
+}
+.wrap{max-width:1200px}
+#showroom-hero{--hero-art-width:1200px}
+#showroom-hero .hero-grid{max-width:1200px}
+main>.section,main>section>.section{padding-top:80px;padding-bottom:80px}
+main>:is(#tools,#platforms){background:var(--showroom-surface);border-color:var(--showroom-line)}
+main>:is(#services,#supply,#cases,#policies){background:#fff}
+.section-head{margin-bottom:30px}
+main>.trust-strip{border-color:var(--showroom-line);color:var(--showroom-muted)}
+
+/* 02 — A restrained header and a calmer procurement opening screen. */
+body>header{height:80px;padding:0;border-color:var(--showroom-line);background:#fffffffa;backdrop-filter:blur(12px);gap:0;box-shadow:none}
+body>header .header-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;height:100%}
+body>header .header-actions{display:flex;align-items:center;gap:26px;flex:none}
+body>header .brand{gap:16px}
+body>header .brand img{width:126px}
+body>header .brand span{font-size:13px;font-weight:400;letter-spacing:.2px;color:var(--showroom-muted)}
+body>header nav{font-size:14px;gap:26px;font-weight:400}
+body>header nav a{color:var(--showroom-body);transition:color .18s}
+body>header nav a:hover{color:var(--showroom-ink)}
+body>header .header-auth{align-items:center;gap:24px}
+body>header .header-auth .header-register,body>header .header-auth a:hover{color:var(--showroom-accent)}
+body>header .nav-home{font-size:13px;min-height:38px;padding:9px 17px;border-color:var(--showroom-line);border-radius:5px;color:var(--showroom-body)}
+#hero-procurement{position:relative;background:radial-gradient(ellipse at 82% 45%,#ffe7df80,transparent 62%),linear-gradient(110deg,#fffaf8,#fff2ee)}
+#hero-procurement::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#fd4f3e09 1px,transparent 1px),linear-gradient(90deg,#fd4f3e09 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 82% 48%,#000 15%,transparent 75%)}
+#hero-procurement>.hero-grid{position:relative;z-index:1}
+#hero-procurement h1{line-height:1.4;font-weight:650;letter-spacing:0;margin:0 0 18px}
+#hero-procurement .hero-brand-name{display:block;margin-bottom:12px;font-family:"华文琥珀","STHupo",sans-serif;font-size:58px;line-height:1.2;font-weight:400;color:var(--showroom-accent)}
+#hero-procurement .hero-positioning{display:block;font-size:clamp(26px,2.4vw,34px);line-height:1.5;color:var(--showroom-ink)}
+#hero-procurement h1 em{color:inherit;font-weight:inherit}
+#hero-procurement .hero-sub{font-size:18px;font-weight:400;line-height:1.6;margin:0 0 16px;color:var(--showroom-muted)}
+#hero-procurement .intro{font-size:15px;line-height:1.9;color:var(--showroom-body);max-width:550px}
+#hero-procurement .hero-bottom{font-size:12px;gap:22px;color:var(--showroom-muted);margin-top:28px}
+#hero-procurement .hero-bottom span::before{color:#9da7b2}
+#hero-procurement .orbit{border-color:#d7dde4;box-shadow:none}
+#hero-procurement .core{box-shadow:12px 20px 42px #fd4f3e22,inset 0 1px 2px #fff8;background:linear-gradient(145deg,#ffb99f,#ff846d);border-color:#ffe8df;color:#87362b}
+#hero-procurement .core span{color:#87362b;font-weight:600}
+#hero-procurement .core small{color:#87362b}
+#hero-procurement .float{border-color:#edf0f4;background:#ffffffed;box-shadow:0 8px 22px #33415508;border-radius:9px}
+#hero-procurement .float b{font-size:15px;font-weight:500;color:var(--showroom-body)}
+#hero-procurement .float small{font-size:12px;color:var(--showroom-muted)}
+#hero-procurement .f1{background:#e5f5ff;border-color:#d4edff}
+#hero-procurement .f1 b{color:#327faf}
+#hero-procurement .f1 small{color:#5a7587}
+#hero-procurement .f2{background:#e5f7ee;border-color:#d4efdf}
+#hero-procurement .f2 b{color:#35866d}
+#hero-procurement .f2 small{color:#5c786d}
+#hero-procurement .f3{background:#f2ebff;border-color:#e9ddfb}
+#hero-procurement .f3 b{color:#9265b7}
+#hero-procurement .f3 small{color:#796a89}
+#hero-procurement .visual-label{font-size:12px;color:#929ba7;letter-spacing:4px}
+
+/* 03 — One hierarchy for section headings and both navigation rows. */
+:root{--showroom-header-height:80px}
+main .section-head h2{font-size:32px;font-weight:600;line-height:1.4;letter-spacing:-.5px;color:var(--showroom-ink)}
+main .section-head .kicker,#cooperation .kicker{font-size:11px;line-height:1.6;font-weight:500;letter-spacing:1.8px;color:#8993a1;margin-bottom:10px}
+main .section-head p,main .section-head .section-intro{font-size:14px;font-weight:400;color:var(--showroom-muted);line-height:1.8}
+#service-tabs,#product-tabs{border-color:var(--showroom-line);margin-bottom:28px}
+#service-tabs>button{font-size:14px;font-weight:500;gap:8px;padding:18px 8px 20px;color:var(--showroom-body)}
+#service-tabs>button>span{width:20px;height:20px;color:#7e8997}
+#service-tabs>button[aria-selected="true"]{color:var(--showroom-accent);font-weight:600}
+#service-tabs>button[aria-selected="true"]>span{color:var(--showroom-accent)}
+#service-tabs>button[aria-selected="true"]::after{height:2px;border-radius:1px;background:var(--showroom-accent)}
+#product-tabs{gap:0 28px;flex-wrap:wrap}
+#product-tabs>button{font-size:14px;font-weight:500;line-height:1.6;padding:17px 2px 20px;color:var(--showroom-body)}
+#product-tabs>button[aria-selected="true"]{color:var(--showroom-accent);font-weight:600}
+#product-tabs>button[aria-selected="true"]::after{height:2px;left:2px;right:2px;border-radius:1px;background:var(--showroom-accent)}
+
+/* 04 — Consistent primary, secondary, search, and consultation actions. */
+main .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 22px;border:1px solid var(--showroom-accent);border-radius:5px;background:var(--showroom-accent);color:#fff;font-size:14px;font-weight:500;line-height:1.4;box-shadow:none;transition:background-color .18s,border-color .18s,color .18s}
+main .button:hover{background:var(--showroom-accent-hover);border-color:var(--showroom-accent-hover);box-shadow:none}
+main .button.secondary{background:#fff;border-color:#dfe4ea;color:var(--showroom-body);box-shadow:none}
+main .button.secondary:hover{background:#fafbfc;border-color:#aab4c1;color:var(--showroom-ink)}
+#hero-procurement .actions .button{min-height:44px;font-weight:500;box-shadow:none}
+#hero-procurement .actions .button:not(.secondary):hover{background:var(--showroom-accent-hover);border-color:var(--showroom-accent-hover)}
+#hero-procurement .actions .button.secondary{background:#fff;border-color:#dfe4ea;color:var(--showroom-body);box-shadow:none}
+#service-panel .service-banner-actions .button{height:42px;min-height:42px;border-radius:5px;font-weight:500;box-shadow:none;background:var(--showroom-accent);border-color:var(--showroom-accent);color:#fff}
+#service-panel .service-banner-actions .button.secondary{background:#fff;border-color:#dfe4ea;color:var(--showroom-body)}
+#service-panel .service-banner-actions .button.secondary:hover{background:#fafbfc;border-color:#aab4c1;color:var(--showroom-ink)}
+#service-panel .service-banner-actions .button:not(.secondary):hover{background:var(--showroom-accent-hover);border-color:var(--showroom-accent-hover)}
+#service-panel .expert-library-contact .button{border-radius:5px;font-weight:500;box-shadow:none}
+#service-panel .resource-search-field{border-radius:6px;border-color:#dce2e9;box-shadow:none}
+#service-panel .resource-search-field button{background:var(--showroom-accent);border-color:var(--showroom-accent);font-size:14px;font-weight:500}
+#service-panel .resource-search-field button:hover{background:var(--showroom-accent-hover)}
+#service-panel .resource-search-field:focus-within{border-color:#a6b1c0;box-shadow:0 0 0 3px #26374707}
+/* The field wrapper supplies the focus ring; an inner outline is clipped by its overflow. */
+#service-panel .resource-search-field input:focus{outline:none;outline-offset:0;box-shadow:none}
+main :is(a,button,input):focus-visible{outline:2px solid #8b9bad;outline-offset:3px}
+
+/* 05 — All transaction services share one quiet introduction surface. */
+#service-panel :is(.competition,.mall-showcase){border:1px solid var(--showroom-line);border-radius:12px;background:#fff;box-shadow:none}
+#service-panel .competition-hero{background:var(--showroom-surface);padding:36px 40px;gap:36px;min-height:300px}
+#service-panel .mall-showcase .mall-hero{height:328px;min-height:328px;border:0;border-radius:0;background:url('assets/products/mall-line-art.svg?v=editorial') right 28px bottom 10px/min(47%,550px) auto no-repeat,var(--showroom-surface)}
+#service-panel .mall-hero .mall-copy{padding-left:40px}
+#service-panel .service-banner h3{font-size:30px;font-weight:600;line-height:1.35;letter-spacing:0;margin:0 0 12px;color:var(--showroom-ink)}
+#service-panel .service-banner p{font-size:14px;line-height:1.9;color:var(--showroom-body)}
+#service-panel .service-banner .service-banner-methods{gap:7px;margin:18px 0 22px}
+#service-panel .service-banner .service-banner-methods span{padding:4px 9px;font-size:12px;line-height:18px;border-color:#e1e6ec;background:#fff;color:#66717f;border-radius:4px}
+#service-panel .competition-line-art{width:100%;max-width:460px;max-height:245px;transform:none}
+#service-panel .expert-draw-art img{height:240px}
+#service-panel .competition-section{margin-left:40px;margin-right:40px;border-color:var(--showroom-line);padding-top:28px;padding-bottom:28px}
+#service-panel .mall-showcase :is(.mall-goods,.deal-board){margin-left:40px;margin-right:40px;background:#fff;border-color:var(--showroom-line)}
+#service-panel :is(.expert-draw-content,.demand-intention-content,.resource-search-content){padding-left:40px;padding-right:40px}
+#service-panel .mall-subhead h3,#service-panel .service-section-title{font-size:20px;font-weight:600;color:var(--showroom-ink);line-height:1.5}
+#service-panel .mall-subhead p{font-size:13px;color:var(--showroom-muted);line-height:1.8}
+
+/* 06 — Readable project, goods, notice, expert, and resource cards. */
+#service-panel :is(.goods-card,.competition-card,.demand-survey-card,.expert-channel-card,.resource-search-card,.tender-features article){border-color:var(--showroom-line);border-radius:8px;background:#fff;box-shadow:none}
+#service-panel :is(.goods-card,.competition-card,.demand-survey-card):hover{transform:none;border-color:#b9c3cf;box-shadow:0 5px 18px #33415506}
+#service-panel .competition-card h4{font-size:15px;font-weight:500;line-height:1.6;height:3.2em;color:var(--showroom-ink)}
+#service-panel .goods-content h4{font-size:15px;font-weight:500;line-height:1.65;color:var(--showroom-ink)}
+#service-panel .goods-price strong{color:#354455;font-size:18px;font-weight:600;letter-spacing:-.3px}
+#service-panel .goods-price>span,#service-panel .choice-org{font-size:12px;color:#707b8a}
+#service-panel .category-tabs button{border-radius:4px;background:#f5f7f9;border-color:#f0f2f5;color:#74808f;font-size:13px;font-weight:400}
+#service-panel .category-tabs button[aria-checked="true"],#service-panel .category-tabs button.active{color:var(--showroom-ink);background:#eaf0f5;border-color:#e1e7ee}
+#service-panel :is(.competition-directory,.competition-method){background:#f5f7f9;border-color:#e5e9ee;color:#687586;font-size:12px;border-radius:4px}
+#service-panel .competition-area{color:#74808e;font-size:12px}
+#service-panel .competition-card :is(dt,.competition-meta){color:#74808e;font-size:12px}
+#service-panel .competition-card .competition-budget,#service-panel .demand-survey-budget strong{font-size:20px;font-weight:600;color:#354455}
+#service-panel .competition-status.is-live{background:#f9efec;color:#a35145}
+#service-panel .competition-status.is-upcoming{background:#edf4ef;color:#5b7865}
+#service-panel .competition-card [data-bid-end].is-urgent{color:var(--showroom-accent)}
+#service-panel .competition-project-tabs button{font-size:14px;font-weight:500}
+#service-panel .choice-load-error{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px;min-height:96px;padding:20px;color:var(--showroom-muted);font-size:14px}
+#service-panel .competition-project-tabs button[aria-pressed="true"]{color:var(--showroom-accent);border-bottom-color:var(--showroom-accent)}
+#service-panel .resource-search-type input:checked+span{color:var(--showroom-accent);border-bottom-color:var(--showroom-accent)}
+#service-panel .resource-search-type:hover span,#service-panel .resource-search-meta a:hover{color:var(--showroom-accent)}
+#showroom-hero .hero-carousel__nav button[aria-current="true"]::before{background:var(--showroom-accent)}
+#service-panel .asset-rental-overview>.competition-section{margin:0;padding:28px 40px}
+#service-panel .asset-rental-projects{background:#fbfcfd}
+#service-panel .asset-rental-lot{font-size:12px;background:#f3f5f8;color:#74808e}
+#service-panel :is(.asset-rental-project-org,.asset-rental-unit-price dd,.asset-rental-project-status,.asset-rental-all-projects){color:#74808e}
+#service-panel :is(.demand-section-heading h3,.resource-search-section-head h3){font-size:20px;font-weight:600;color:var(--showroom-ink)}
+#service-panel .demand-survey-card h4{font-size:15px;font-weight:500;line-height:1.6;height:49px;color:var(--showroom-ink)}
+#service-panel :is(.demand-survey-org,.demand-survey-meta,.demand-survey-meta time,.intention-notice-row time,.demand-feed-status,.demand-intention-note){color:#74808e;font-size:12px}
+#service-panel .intention-notice-row a{color:var(--showroom-body);font-size:14px}
+#service-panel .intention-list-heading{background:#f6f8fa;color:#74808e}
+#service-panel :is(.expert-channel-card h4,.resource-search-card h4,.tender-features h4){font-size:16px;font-weight:500;color:var(--showroom-ink)}
+#service-panel :is(.expert-channel-card p,.resource-search-card p,.tender-features p){font-size:13px;line-height:1.85;color:#6b7786}
+#service-panel :is(.expert-channel-icon,.resource-search-card-icon){background:#f3f5f8;color:#8796a7;border-radius:8px}
+#service-panel .expert-library-service{background:#f8f9fb;border-color:var(--showroom-line);border-radius:8px}
+#service-panel .expert-library-copy h3{font-size:22px;font-weight:600;color:var(--showroom-ink)}
+#service-panel :is(.expert-library-eyebrow,.expert-library-tags,.expert-library-contact p){font-size:12px;color:#74808e}
+#service-panel :is(.resource-search-meta,.resource-search-section-head p,.demand-section-heading p){font-size:13px;color:#74808e}
+#service-panel :is(.competition-card,.demand-survey-card,.goods-card):focus-visible{outline:2px solid #8597ac;outline-offset:3px}
+
+/* 07 — Integrate the AI product into the same light aggregation page. */
+#product-panel .ai-showcase{--ai-ink:var(--showroom-ink);--ai-blue:var(--showroom-body);background:#fff;border-color:var(--showroom-line);border-radius:12px}
+#product-panel .ai-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:42px;min-height:340px;padding:36px 40px;background:var(--showroom-surface)}
+#product-panel .ai-hero-copy{padding-block:8px}
+#product-panel .ai-hero-copy h3{max-width:560px;font-size:30px;line-height:1.45;font-weight:600;letter-spacing:0;color:var(--showroom-ink)}
+#product-panel .ai-hero-copy p{font-size:14px;line-height:1.9;color:var(--showroom-body);margin:16px 0 24px;max-width:560px}
+#product-panel .ai-action{height:42px;min-width:150px;padding-inline:18px;border-radius:5px;font-size:14px;font-weight:500;box-shadow:none}
+#product-panel .ai-action-primary{background:var(--showroom-accent);border-color:var(--showroom-accent);color:#fff}
+#product-panel .ai-action-primary:hover{background:var(--showroom-accent-hover);border-color:var(--showroom-accent-hover);color:#fff}
+#product-panel .ai-action-secondary{background:#fff;border-color:#dfe4ea;color:var(--showroom-body)}
+#product-panel .ai-action-secondary:hover{background:#fafbfc;border-color:#aab4c1;color:var(--showroom-ink)}
+#product-panel .ai-hero-art{height:300px;border-radius:8px}
+#product-panel .ai-brain-image{object-fit:contain;filter:invert(1) hue-rotate(180deg) saturate(.9);opacity:1;mix-blend-mode:normal}
+#product-panel .ai-hero-art::after{animation:none;background:none}
+#product-panel :is(.ai-art-node,.ai-art-base){background:#fffffff0;border-color:#dce3eb;color:#687688;font-size:12px;font-weight:400;border-radius:5px;min-height:30px}
+#product-panel .ai-art-node::before{background:#5f9ed9;box-shadow:none;width:4px;height:4px}
+#product-panel .ai-core-products{padding:28px 40px 34px}
+#product-panel .ai-core-products .service-section-title{font-size:20px;font-weight:600;color:var(--showroom-ink)}
+
+/* 08 — Consistent product cards and seven companion product introductions. */
+#product-panel .ai-feature-grid{gap:18px}
+#product-panel .ai-feature-card{border-color:var(--showroom-line);border-radius:8px;background:#fff;box-shadow:none}
+#product-panel .ai-feature-card:hover{transform:none;border-color:#b9c3cf;box-shadow:0 5px 18px #33415506}
+#product-panel .ai-feature-card img{background:#f8f9fb;border-color:var(--showroom-line)}
+#product-panel .ai-feature-copy{padding:18px}
+#product-panel .ai-feature-copy h4{font-size:16px;font-weight:500;line-height:1.5;color:var(--showroom-ink)}
+#product-panel .ai-feature-copy p{font-size:13px;line-height:1.8;color:var(--showroom-body)}
+#product-panel .ai-feature-link{font-size:13px;font-weight:500;color:#68788a}
+#product-panel .ai-feature-card:hover .ai-feature-link{color:var(--showroom-ink)}
+#product-panel .product-overview{min-height:320px;padding:40px;background:#fff;border-color:var(--showroom-line);border-radius:12px;gap:44px}
+#product-panel .product-overview .summary-label{font-size:12px;letter-spacing:1px;font-weight:400;color:#8793a2}
+#product-panel .product-overview h3{font-size:30px;font-weight:600;line-height:1.4;color:var(--showroom-ink);margin:14px 0 16px}
+#product-panel .product-overview p{font-size:14px;line-height:1.9;color:var(--showroom-body);margin-bottom:22px}
+#product-panel .overview-tags{gap:8px;flex-wrap:wrap}
+#product-panel .overview-tags span{font-size:12px;line-height:18px;padding:4px 9px;border-color:#e2e7ed;border-radius:4px;background:#f7f9fb;color:#687688}
+#product-panel .symbol-orbit{border-color:#e4e9ef;box-shadow:none}
+#product-panel .symbol-core{background:#edf2f6;border:1px solid #e4eaf0;border-radius:22px;color:#8495a8;box-shadow:none;transform:none}
+#product-panel .symbol-core svg{width:62px;height:62px;transform:none}
+#product-panel :is(.ai-action,.ai-feature-card):focus-visible{outline:2px solid #8597ac;outline-offset:3px}
+
+/* 09 — Resource navigation and cards use one neutral directory system. */
+#supply,#supply[data-resource]{--sr-accent:var(--showroom-accent);--sr-ink:var(--showroom-ink);--sr-muted:var(--showroom-body);--sr-line:var(--showroom-line);--sr-tone:#687b90;--sr-soft:#f1f5f8;--sr-story-start:#f8f9fb;--sr-story-end:#f8f9fb;background:#fff;border-color:var(--showroom-line)}
+#supply .section{padding-top:80px;padding-bottom:80px}
+#supply .sr-tabs{border-color:var(--showroom-line);border-radius:8px;box-shadow:none}
+#supply .sr-tabs>button{padding:20px 22px;gap:12px}
+#supply .sr-tabs>button[aria-selected="true"]{background:#f6f8fa}
+#supply .sr-tabs>button[aria-selected="true"]::after{height:2px}
+#supply .sr-tabs b{font-size:16px;font-weight:500}
+#supply .sr-tabs small{font-size:12px;font-weight:400;color:#788391}
+#supply .sr-tabs .sr-tab-icon,#supply .sr-tabs [aria-selected="true"] .sr-tab-icon{width:38px;height:38px;border-radius:8px;background:#f1f4f7;color:#8494a7}
+#supply .sr-tab-icon svg{width:24px;height:24px}
+#supply .sr-heading{border-color:var(--showroom-line);border-radius:8px;background:#f8f9fb}
+#supply .sr-heading h3{font-size:22px;font-weight:500;color:#3d4958}
+#supply .sr-heading p{color:#697686;font-size:13px}
+#supply .sr-story-icon{border-radius:9px;color:#8798aa;background:#fff;border-color:#e2e7ee}
+#supply .sr-story-art{opacity:.22;box-shadow:0 0 0 30px #e0e5ed08,0 0 0 31px #e0e5ed50}
+#supply :is(.sr-tools,.sr-field-filter,.sr-resource-card,.sr-trainer-card){border-color:var(--showroom-line);border-radius:8px;box-shadow:none}
+#supply :is(.sr-resource-card,.sr-trainer-card):hover{transform:none;border-color:#b9c3cf;box-shadow:0 5px 18px #33415506}
+#supply .sr-tabs .sr-tab-icon,#supply :is(.sr-avatar,.sr-avatar-agency,.sr-avatar-finance){background:#f2f5f8;color:#7a8da4;border-color:#e2e8ef}
+#supply .sr-company h4{font-size:16px;line-height:1.65;font-weight:500}
+#supply .sr-resource-card .sr-metrics dd b{font-size:22px;font-weight:600;color:#3e5067}
+#supply .sr-resource-card .sr-metrics dd>span{font-size:14px;color:#5d6b7c}
+#supply .sr-metrics dt,#supply .sr-resource-card .sr-metrics dt{font-size:12px;color:#748092}
+#supply .sr-resource-card .sr-card-tags span{background:#f5f7fa;color:#748195}
+#supply .sr-trainer-top{background:#f8f9fb}
+#supply .sr-trainer-top h4{font-size:20px;font-weight:600;color:var(--showroom-ink)}
+#supply .sr-trainer-top p{font-size:14px;color:#6b7786}
+#supply .sr-trainer-services span{background:#f4f6f9;color:#748092}
+#supply :is(.sr-detail-button,.sr-trainer-button){color:#64778c;font-weight:500}
+#supply .sr-search{height:36px;border-color:#dfe5ec;background:#fff}
+#supply .sr-search input{font-size:12px}
+#supply .sr-search:focus-within{border-color:#a6b1c0;box-shadow:0 0 0 3px #26374707}
+#supply .sr-categories button{font-size:13px}
+#supply :is(.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span,.sr-connection p){font-size:12px;color:#7a8594}
+#supply .sr-connection-icon{background:#f2f5f8;color:#8798aa;border-radius:8px}
+#supply :is(button,a,select):focus-visible{outline-color:#8597ac}
+
+/* 10 — Calm social proof and platform links without altering brand artwork. */
+#cases #case-tabs{gap:8px;margin-bottom:24px}
+#cases #case-tabs button{padding:8px 15px;min-height:36px;font-size:13px;font-weight:400;line-height:1.5;border-radius:5px;background:#fff;border-color:#e1e6ec;color:#6b7786}
+#cases #case-tabs button.active{background:#f2f5f8;border-color:#d4dce6;color:var(--showroom-ink);font-weight:500}
+#cases #case-panel{padding:32px;background:#f8f9fb;border-color:var(--showroom-line);border-radius:8px;gap:32px}
+#cases #case-panel h3{font-size:20px;font-weight:600;color:var(--showroom-ink);margin-bottom:12px}
+#cases #case-panel p{font-size:13px;line-height:1.9;color:#748092}
+#cases #case-panel .case-list{gap:12px}
+#cases #case-panel .case-list a{min-height:44px;padding:12px 16px;border:1px solid #e4e9ef;border-radius:5px;background:#fff;font-size:14px;line-height:1.7;font-weight:400;color:var(--showroom-body)}
+#cases #case-panel .case-list a:hover{border-color:#aebbc9;color:var(--showroom-ink);box-shadow:none;text-decoration:none;background:#fff}
+#platforms .platform-group+.platform-group{margin-top:28px}
+#platforms .platform-group>h3{font-size:16px;font-weight:500;color:var(--showroom-ink);margin-bottom:16px}
+#platforms .platform-group>h3::before{width:2px;height:15px;background:#bac4d0;border-radius:1px}
+#platforms .platform-grid{gap:20px}
+#platforms .platform-card{border-color:#e3e8ee;border-radius:6px;box-shadow:none}
+#platforms .platform-card:hover{border-color:#aebbc9;box-shadow:0 5px 18px #33415506;transform:none}
+
+/* 11 — A quiet evidence section, cooperation area, and footer. */
+#policies .policy-paper{border-color:#e1e6ec;border-radius:4px;box-shadow:0 3px 12px #33415504}
+#policies .policy-card:hover .policy-paper{border-color:#aebbc9;box-shadow:none}
+#policies .policy-caption{padding:18px 4px 4px}
+#policies .policy-caption>span{font-size:12px;font-weight:400;color:#748092;background:#f3f5f8;padding:4px 8px;border-radius:4px}
+#policies .policy-caption h3{font-size:16px;font-weight:500;line-height:1.6;color:var(--showroom-ink);margin-top:12px}
+#policies .policy-caption p{font-size:12px;line-height:1.7;color:#748092}
+#policies .carousel-controls span{font-size:12px;color:#748092}
+#policies .carousel-controls button{width:32px;height:32px;border-radius:5px;border-color:#dfe5ec;background:#fff;color:#748092;box-shadow:none;font-size:21px}
+#policies .carousel-controls button:not(:disabled):hover{background:#f2f5f8;border-color:#b7c3d0;color:#4e6178}
+#policies .policy-dots button.active{background:#8493a6;border-color:#8493a6}
+#cooperation{background:#f8f9fb;border-color:var(--showroom-line)}
+#cooperation .cooperation-inner{padding-top:64px;padding-bottom:64px;gap:60px}
+#cooperation h2{font-size:30px;font-weight:600;line-height:1.4;color:var(--showroom-ink)}
+#cooperation h2 span{font-size:22px;font-weight:400;line-height:1.5;color:#4e5b6c;margin-top:12px}
+#cooperation .cooperation-lead{font-size:16px;font-weight:400;color:var(--showroom-body);margin-top:22px}
+#cooperation .cooperation-description{font-size:14px;line-height:1.9;color:#748092}
+#cooperation .cooperation-contacts{border-color:var(--showroom-line);gap:28px}
+#cooperation .cooperation-contacts span{font-size:12px;color:#748092}
+#cooperation .cooperation-contacts :is(a,b){font-size:14px;font-weight:500;color:#4f5c6d}
+#cooperation .cooperation-qr{padding:24px;border-radius:8px;background:#fff;border-color:var(--showroom-line);box-shadow:none}
+#cooperation .cooperation-qr b{font-size:14px;font-weight:500;color:#4f5c6d}
+#cooperation .cooperation-qr p{font-size:12px;color:#748092}
+footer.brand-footer{padding-top:36px;padding-bottom:36px;background:#fff;border-color:var(--showroom-line)}
+footer.brand-footer p{font-size:13px;color:#748092;margin-top:14px;line-height:1.8}
+footer.brand-footer .footer-mission{font-size:12px;color:#8a94a1;margin-top:5px}
+
+/* 12 — Keep the light surfaces while making small business text readable. */
+:root{--showroom-muted:#667383}
+#service-panel :is(.goods-content p,.goods-price>span,.choice-org,.competition-area,.competition-card dt,.competition-card .competition-meta,.demand-survey-org,.demand-survey-meta,.demand-survey-meta time,.intention-notice-row time,.demand-feed-status,.demand-intention-note,.expert-library-eyebrow,.expert-library-tags,.expert-library-contact p,.resource-search-meta,.resource-search-meta a,.resource-search-section-head p,.demand-section-heading p){color:var(--showroom-muted)}
+#service-panel .goods-content p{font-size:12px;line-height:1.7}
+#service-panel .expert-library-copy>p{font-size:14px;line-height:1.85;color:var(--showroom-body)}
+#service-panel .expert-library-contact p span{font-size:12px;color:var(--showroom-muted)}
+#service-panel .demand-policy-links{color:var(--showroom-muted)}
+#supply :is(.sr-company p,.sr-company p span,.sr-metrics dt,.sr-resource-card .sr-metrics dt,.sr-resource-card .sr-metrics dd small,.sr-type-tags span,.sr-result-heading p,.sr-result-heading #sr-data-label,.sr-trainer-label,.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span,.sr-connection p){color:var(--showroom-muted)}
+#supply .sr-company p{font-size:12px;line-height:1.7}
+#supply .sr-result-heading{font-size:12px}
+#cases #case-panel p,#policies .policy-caption p,#policies .policy-caption>span,#policies .carousel-controls span{color:var(--showroom-muted)}
+#cooperation :is(.cooperation-description,.cooperation-contacts span,.cooperation-qr p),footer.brand-footer :is(p,.footer-mission){color:var(--showroom-muted)}
+main :is(a,button,input,select):focus-visible{outline-color:#73869c}
+#service-panel :is(.competition-card,.demand-survey-card,.goods-card):focus-visible,#product-panel :is(.ai-action,.ai-feature-card):focus-visible,#supply :is(button,a,select):focus-visible{outline-color:#73869c}
+#service-panel :is(.competition-directory,.competition-method,.asset-rental-lot),#service-panel .category-tabs button{color:#626f80}
+#service-panel .competition-status.is-upcoming{color:#536f5f}
+#product-panel .product-overview .summary-label{color:var(--showroom-muted)}
+#product-panel .overview-tags span{color:#626f80}
+#supply .sr-tabs small{color:var(--showroom-muted)}
+#supply :is(.sr-resource-card .sr-card-tags span,.sr-trainer-services span,.sr-categories button){color:#626f80}
+#supply :is(.sr-expertise>span,.sr-story-eyebrow,#sr-story-index,.sr-trainer-label,.sr-field-filter label){font-size:12px;color:var(--showroom-muted)}
+#supply .sr-dialog section>p{color:var(--showroom-body)}
+#supply :is(.sr-detail-heading small,.sr-detail-heading p,.sr-detail-note,.sr-case-list){font-size:12px;color:var(--showroom-muted)}
+#supply .sr-dialog-footer button{font-size:13px;min-height:36px;color:var(--showroom-body)}
+#supply .sr-close{color:var(--showroom-muted)}
