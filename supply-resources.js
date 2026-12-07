@@ -39,8 +39,7 @@
     ...trainerShowcaseNames.map(name => data.trainer.find(it => it.name === name)).filter(Boolean),
     ...data.trainer.filter(it => !trainerShowcaseNames.includes(it.name)),
   ];
-  root.innerHTML = `<div class="wrap section">
-    <div class="section-head"><div><div class="kicker">QUALITY SUPPLY NETWORK</div><h2>优质供给资源·智能展厅</h2></div><p>汇聚专业力量，为每一次采购找到合适的伙伴</p></div>
+  root.querySelector('.supply-grid').outerHTML = `
     <div class="sr-tabs" role="tablist" aria-label="供给资源类型">${Object.entries(types).map(([key,it]) => `<button type="button" role="tab" id="sr-tab-${key}" aria-controls="sr-panel" data-sr-tab="${key}"><span class="sr-tab-icon">${svg(key)}</span><span><b>${it.name}</b><small>${it.short}</small></span><span class="sr-tab-arrow" aria-hidden="true">${svg('arrow')}</span></button>`).join('')}</div>
     <div class="sr-stage" id="sr-panel" role="tabpanel">
       <aside class="sr-heading"><div class="sr-story-eyebrow"><span>供给生态</span><span id="sr-story-index" aria-hidden="true"></span></div><div class="sr-story-icon" id="sr-story-icon" aria-hidden="true"></div><div class="sr-story-copy"><h3 id="sr-title"></h3><p id="sr-description"></p></div><div class="sr-directions" id="sr-directions"></div><a id="sr-library" class="sr-library-button" target="_blank" rel="noopener noreferrer">前往资源库 ${svg('arrow')}</a><div class="sr-story-art" aria-hidden="true"><span></span><i></i><b></b></div></aside>
@@ -51,9 +50,8 @@
       <div id="sr-results" class="sr-results"></div>
       <div class="sr-bottom"><p id="sr-source-note"></p><nav class="sr-pagination" id="sr-pagination" aria-label="供给资源分页"></nav></div>
     </div>
-    </div>
-  </div>
-  <dialog class="sr-dialog" id="sr-detail" aria-labelledby="sr-detail-title"><button class="sr-close" type="button" aria-label="关闭资源详情">×</button><div id="sr-detail-content"></div></dialog>`;
+    </div>`;
+  root.insertAdjacentHTML('beforeend', `<dialog class="sr-dialog" id="sr-detail" aria-labelledby="sr-detail-title"><button class="sr-close" type="button" aria-label="关闭资源详情">×</button><div id="sr-detail-content"></div></dialog>`);
   const $ = selector => root.querySelector(selector);
   const dialog = $('#sr-detail');
   function metricValue(value) {

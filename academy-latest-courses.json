@@ -1,0 +1,72 @@
+{
+  "code": 0,
+  "capturedAt": "2026-12-07T15:23:14+08:00",
+  "data": {
+    "list": [
+      {
+        "id": "1284914337592512512",
+        "courseName": "《政府采购法（修订草案）》——采购方式和评审方法的变革",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1284914337592512512.webp"
+        }
+      },
+      {
+        "id": "1262406428736491520",
+        "courseName": "法规基石-政采红线与风险",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1262406428736491520.webp"
+        }
+      },
+      {
+        "id": "1187807540528943104",
+        "courseName": "如何讲好《会计数智化》这门课",
+        "courseType2": "FEATURED_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1187807540528943104.webp"
+        }
+      },
+      {
+        "id": "1187804900399124480",
+        "courseName": "如何在AI时代开展创新创业",
+        "courseType2": "FEATURED_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1187804900399124480.webp"
+        }
+      },
+      {
+        "id": "1125478037526286336",
+        "courseName": "AI标书使用指南",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1125478037526286336.webp"
+        }
+      },
+      {
+        "id": "1104393920420384768",
+        "courseName": "【免费加入】雪炭库：中国最全政府采购库",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1104393920420384768.webp"
+        }
+      },
+      {
+        "id": "1091794393750441984",
+        "courseName": "精通框架协议采购：各环节高频问题答疑与实操指南（下）",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1091794393750441984.webp"
+        }
+      },
+      {
+        "id": "1091794018205044736",
+        "courseName": "精通框架协议采购：各环节高频问题答疑与实操指南（上）",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1091794018205044736.webp"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "code": 0,
+  "capturedAt": "2026-12-07T15:23:14+08:00",
+  "data": {
+    "list": [
+      {
+        "id": "1292211490711015424",
+        "courseName": "框架协议采购政策与全业务场景操作",
+        "courseType2": "FEATURED_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1292211490711015424.webp"
+        }
+      },
+      {
+        "id": "1284910714087149568",
+        "courseName": "《政府采购法（修订草案）》——政府采购数字化新规",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1284910714087149568.webp"
+        }
+      },
+      {
+        "id": "1274469843806064640",
+        "courseName": "《政府采购法（修订草案）》——供应商公平参与权利清单",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1274469843806064640.webp"
+        }
+      },
+      {
+        "id": "1274468274108764160",
+        "courseName": "《政府采购法（修订草案）》——异常低价审查操作指南",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1274468274108764160.webp"
+        }
+      },
+      {
+        "id": "1274464153901338624",
+        "courseName": "《政府采购法（修订草案）》——评审专家法律责任升级",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1274464153901338624.webp"
+        }
+      },
+      {
+        "id": "1274441454755909632",
+        "courseName": "《政府采购法（修订草案）》——十大核心变化",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1274441454755909632.webp"
+        }
+      },
+      {
+        "id": "1243955482717196288",
+        "courseName": "【直播回放】智采小课堂（更新中）",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1243955482717196288.webp"
+        }
+      },
+      {
+        "id": "1243952076812324864",
+        "courseName": "【智采商城】商品智能上架服务",
+        "courseType2": "PUBLIC_WELFARE_COURSE",
+        "coverImage": {
+          "url": "assets/academy-covers/1243952076812324864.webp"
+        }
+      }
+    ]
+  }
+}

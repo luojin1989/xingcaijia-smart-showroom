@@ -10,7 +10,9 @@
 #supply[data-resource="trainer"]{--sr-tone:#9b6554;--sr-soft:#faf1ec;--sr-story-start:#f7eeea;--sr-story-end:#fbf8f6}
 #supply .section{padding-block:64px 58px}
 #supply .section-head{margin-bottom:30px;align-items:flex-end}
-#supply .section-head p{max-width:355px;font-size:14px;line-height:1.8;color:#737d88}
+#supply .section-head p{max-width:48em;font-size:14px;line-height:1.8;color:#737d88;text-wrap:balance}
+#supply .sr-keywords{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:2px 0 0;padding:0;list-style:none;color:var(--sr-accent);font-size:13px}
+#supply .sr-keywords li+li{border-inline-start:1px solid var(--sr-line);padding-inline-start:16px}
 #supply .section-head .kicker{letter-spacing:2px;color:#818b96;font-weight:500}
 #supply button,#supply input,#supply select{font-family:inherit}
 #supply button{transition:background .18s,border-color .18s,color .18s}

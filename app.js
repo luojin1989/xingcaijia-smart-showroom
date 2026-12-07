@@ -176,33 +176,37 @@ serviceTabList.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showServi
 function tabKeyboard(list,callback){list.addEventListener('keydown',event=>{const buttons=[...list.querySelectorAll('[role="tab"]')];let index=buttons.indexOf(document.activeElement);if(index<0)return;if(event.key==='ArrowRight')index=(index+1)%buttons.length;else if(event.key==='ArrowLeft')index=(index-1+buttons.length)%buttons.length;else if(event.key==='Home')index=0;else if(event.key==='End')index=buttons.length-1;else return;event.preventDefault();callback(index);buttons[index].focus()})}
 tabKeyboard(serviceTabList,showService);
 const smartProducts=[
- {name:aiEcosystem.name,description:aiEcosystem.intro},
- {name:'供应商智能展厅',description:'依托 AI 画像引擎，将企业诚信记录、产品能力、业绩案例等信息数字化呈现，帮助供应商展示实力，助力采购单位识别优质供给。',tags:['企业展示','智能寻源','供需匹配'],template:0},
- {name:'亲笔签电子签章',overviewTemplate:'isigning-overview'},
- {name:'智能商品上架',description:'面向供应商的 AI 上架工具，支持商品信息智能生成、跨平台商品迁移与批量导入，让商品上架更便捷。',tags:['智能生成','批量导入','跨平台迁移'],template:1},
- {name:'电子保函',description:'依托行采家金融服务中心，连接金融机构，提供投标、履约与预付款等电子保函服务，以保函替代现金保证金。',tags:['投标保函','履约保函','预付款保函'],icon:'guarantee'},
- {name:'CA数字证书',description:'提供身份认证、电子合同签章、标书加解密等数字证书服务，支持办理、续期、解锁与补办。',tags:['身份认证','电子签章','标书加解密'],icon:'certificate'},
- {name:'智采学堂',description:'面向政企采购参与方的在线学习平台，涵盖政策理论、实操技能、系统操作、案例分析与内控管理等课程。',tags:['政策理论','业务实操','内控管理'],icon:'learning'},
- {name:'智能招标文件解析',description:'上传或关联招标采购文件后，智能提取项目信息、评审标准、技术参数与商务条款，帮助供应商把握采购需求。',tags:['AI 文件解析','结构化摘要','采购需求提取'],icon:'analysis'}
+ {id:0,name:aiEcosystem.name,description:aiEcosystem.intro},
+ {id:2,name:'亲笔签电子签章',overviewTemplate:'isigning-overview'},
+ {id:3,name:'智能商品上架',overviewTemplate:'smart-listing-overview'},
+ {id:4,name:'电子保函',overviewTemplate:'guarantee-overview'},
+ {id:5,name:'CA数字证书',overviewTemplate:'certificate-overview'},
+ {id:6,name:'智采学堂',overviewTemplate:'academy-overview',onShow:loadAcademyCourses},
 ];
 showService(['#resource-search','#resource-query'].includes(location.hash)?serviceNames.indexOf('资源查询服务'):['#expert-draw','#expert-library-service'].includes(location.hash)?serviceNames.indexOf('评审专家抽取'):location.hash==='#demand-intention'?serviceNames.indexOf('需求意向公开'):location.hash==='#asset-rental'?serviceNames.indexOf('资产租售'):location.hash==='#service-choice'?serviceNames.indexOf('服务智选'):['#electronic-tender','#tender-process'].includes(location.hash)?serviceNames.indexOf('全程电子招投标'):location.hash==='#electronic-competition'?serviceNames.indexOf('电子竞采'):0);
-const productIcons={guarantee:'<path d="M7 3h18v26H7zM11 9h10M11 14h10"/><circle cx="16" cy="22" r="4"/><path d="m14 22 2 2 3-4"/>',certificate:'<path d="M5 4h22v24H5zM10 9h12M10 14h6"/><circle cx="22" cy="22" r="5"/><path d="m19 26-1 5 4-2 4 2-1-5"/>',learning:'<path d="M3 5c5-2 9-2 13 1 4-3 8-3 13-1v22c-5-2-9-2-13 1-4-3-8-3-13-1zM16 6v22M7 11h5M20 11h5M7 16h5M20 16h5"/>',analysis:'<path d="M6 3h14l6 6v20H6zM20 3v7h6M10 14h10M10 19h5"/><circle cx="22" cy="23" r="5"/><path d="m26 27 4 4"/>'};
+const productIcons={certificate:'<path d="M5 4h22v24H5zM10 9h12M10 14h6"/><circle cx="22" cy="22" r="5"/><path d="m19 26-1 5 4-2 4 2-1-5"/>',learning:'<path d="M3 5c5-2 9-2 13 1 4-3 8-3 13-1v22c-5-2-9-2-13 1-4-3-8-3-13-1zM16 6v22M7 11h5M20 11h5M7 16h5M20 16h5"/>'};
 const productTabs=document.querySelector('#product-tabs');
-productTabs.innerHTML=smartProducts.map((p,i)=>`<button type="button" id="product-tab-${i}" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-controls="product-panel">${p.name}</button>`).join('');
+let productSession;
+productTabs.innerHTML=smartProducts.map((p,i)=>`<button type="button" id="product-tab-${p.id}" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-controls="product-panel">${p.name}</button>`).join('');
 function showProduct(index){
- const panel=document.querySelector('#product-panel');panel.setAttribute('aria-labelledby',`product-tab-${index}`);
+ productSession?.abort();
+ const p=smartProducts[index];
+ const panel=document.querySelector('#product-panel');panel.setAttribute('aria-labelledby',`product-tab-${p.id}`);
  productTabs.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1});
  if(index===0){
   panel.innerHTML=renderAiEcosystem();
   return;
  }
- const p=smartProducts[index];
  if (p.overviewTemplate) {
   panel.replaceChildren(document.getElementById(p.overviewTemplate).content.cloneNode(true));
+  if (p.onShow) {
+   productSession = new AbortController();
+   p.onShow(panel.querySelector('article'), productSession.signal);
+  }
   return;
  }
- const icon=p.template!==undefined?document.querySelector(`#product-template-${p.template}`).content.querySelector('.mini-icon').innerHTML:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${productIcons[p.icon]}</svg>`;
- panel.innerHTML=`<div class="product-overview product-${index}"><div class="product-overview-copy"><span class="summary-label">行采家 · 智能化产品</span><h3>${p.name}</h3><p>${p.description}</p><div class="overview-tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="product-symbol" aria-hidden="true"><div class="symbol-orbit"></div><div class="symbol-core">${icon}</div></div></div>`;
+ const icon=`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${productIcons[p.icon]}</svg>`;
+ panel.innerHTML=`<div class="product-overview product-${p.id}"><div class="product-overview-copy"><span class="summary-label">行采家 · 智能化产品</span><h3>${p.name}</h3><p>${p.description}</p><div class="overview-tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="product-symbol" aria-hidden="true"><div class="symbol-orbit"></div><div class="symbol-core">${icon}</div></div></div>`;
 }
 productTabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showProduct(i));tabKeyboard(productTabs,showProduct);showProduct(0);
 const supplyIcons={supplier:'<path d="M4 12h24v16H4zM3 12l4-8h18l4 8M11 28V18h10v10M4 12c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0"/>',agency:'<path d="M4 8h24v20H4zM11 8V4h10v4M4 16h24M13 14h6v5h-6z"/>',finance:'<path d="m3 10 13-7 13 7H3zM6 13v11m7-11v11m7-11v11m7-11v11M3 28h26M2 24h28"/>',trainer:'<path d="M4 3h24v19H16M8 8h15M17 13h6M17 17h6"/><circle cx="8" cy="19" r="4"/><path d="M2 29v-2a6 6 0 0 1 12 0v2M23 22v7"/>'};
