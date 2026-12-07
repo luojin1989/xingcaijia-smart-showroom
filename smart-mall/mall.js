@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded',function(){
     deals=list.slice().sort((a,b)=>b.t-a.t);
     renderFeed();
     srcBox.classList.toggle('live',!!isLive);
-    srcTxt.textContent=isLive?'实时更新':'近期成交';
+    srcTxt.textContent=isLive?'历史快照':'近期成交';
     return true;
   }
   async function loadDeals(){
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded',function(){
       srcHotTxt.textContent=raw?'暂无商品':'暂时无法读取商品'; srcHot.classList.remove('live');
       tabsEl.replaceChildren(); groupsEl.innerHTML='<div class="empty-state"><a href="https://zc-mall.gec123.com/" target="_blank" rel="noopener noreferrer">前往官方商城查看商品 ↗</a></div>'; return;
     }
-    else { srcHotTxt.textContent='实时更新'; srcHot.classList.add('live'); }
+    else { srcHotTxt.textContent='历史快照'; srcHot.classList.add('live'); }
 
     groups=list; curTab='全部'; renderTabs(); renderGoods();
   }

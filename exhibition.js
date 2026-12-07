@@ -36,7 +36,7 @@
   // Use actual tab anchors so a copied link, a refresh and Back all open the same resource.
   function openLinkedTab(animate) {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target?.matches('#service-tabs [role="tab"], #product-tabs [role="tab"], #supply .supply-card')) return;
+    if (!target?.matches('#service-tabs [role="tab"], #product-tabs [role="tab"], .sr-tabs [role="tab"]')) return;
     if (target.matches('[role="tab"]') && target.getAttribute('aria-selected') !== 'true') target.click();
     target.focus({preventScroll: true});
     target.closest('main > section').scrollIntoView({
