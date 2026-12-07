@@ -156,37 +156,7 @@ function showTenderOverview(panel) {
  <div class="tender-features">${features.map(([title,detail])=>`<article><h4>${title}</h4><p>${detail}</p></article>`).join('')}</div></section></div>`;
 }
 
-const relatedServices = {
- '智采商城': ['智能商品上架', 'supplier'],
- '电子竞采': ['智能招标文件解析', 'agency'],
- '服务智选': ['供应商智能展厅', 'supplier'],
- '资产租售': ['亲笔签电子签章', 'agency'],
- '需求意向公开': ['供应商智能展厅', 'supplier'],
- '评审专家抽取': ['智采学堂', 'trainer'],
- '资源查询服务': ['供应商智能展厅', 'supplier'],
- '全程电子招投标': ['智能招标文件解析', 'agency']
-};
-const resourceNames = {supplier:'供应商', agency:'代理机构', finance:'金融机构', trainer:'咨询培训师'};
-
-function renderRelated(nav, label, id, title, resource) {
- nav.hidden = false;
- nav.innerHTML = `<span>${label}</span>
-   <a href="#${id}">${title}<span aria-hidden="true">↗</span></a>
-   <a href="#sr-tab-${resource}">${resourceNames[resource]}资源<span aria-hidden="true">↗</span></a>`;
-}
-
-function updateServiceLinks(service) {
- const nav = document.getElementById('service-related');
- const entry = relatedServices[service];
- nav.hidden = !entry;
- if (!entry) return;
- const [product, resource] = entry;
- const productIndex = smartProducts.findIndex(item => item.name === product);
- renderRelated(nav, '相关展区', `product-tab-${productIndex}`, product, resource);
-}
-
 function showService(index){
- updateServiceLinks(serviceNames[index]);
  activeService=index;clearInterval(dealTimer);disposeProductCarousel();disposeAssetRental();disposeDemandIntention();
  const panel=document.querySelector('#service-panel');
  serviceTabList.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected',String(index===i));b.tabIndex=index===i?0:-1});
@@ -208,7 +178,7 @@ tabKeyboard(serviceTabList,showService);
 const smartProducts=[
  {name:aiEcosystem.name,description:aiEcosystem.intro},
  {name:'供应商智能展厅',description:'依托 AI 画像引擎，将企业诚信记录、产品能力、业绩案例等信息数字化呈现，帮助供应商展示实力，助力采购单位识别优质供给。',tags:['企业展示','智能寻源','供需匹配'],template:0},
- {name:'亲笔签电子签章',description:'支持电子印章在线创建、用印授权管理、文件加密传输与司法存证，覆盖从发起、签署到存证的线上流程。',tags:['在线签署','用印授权','可信存证'],template:2},
+ {name:'亲笔签电子签章',overviewTemplate:'isigning-overview'},
  {name:'智能商品上架',description:'面向供应商的 AI 上架工具，支持商品信息智能生成、跨平台商品迁移与批量导入，让商品上架更便捷。',tags:['智能生成','批量导入','跨平台迁移'],template:1},
  {name:'电子保函',description:'依托行采家金融服务中心，连接金融机构，提供投标、履约与预付款等电子保函服务，以保函替代现金保证金。',tags:['投标保函','履约保函','预付款保函'],icon:'guarantee'},
  {name:'CA数字证书',description:'提供身份认证、电子合同签章、标书加解密等数字证书服务，支持办理、续期、解锁与补办。',tags:['身份认证','电子签章','标书加解密'],icon:'certificate'},
@@ -218,27 +188,20 @@ const smartProducts=[
 showService(['#resource-search','#resource-query'].includes(location.hash)?serviceNames.indexOf('资源查询服务'):['#expert-draw','#expert-library-service'].includes(location.hash)?serviceNames.indexOf('评审专家抽取'):location.hash==='#demand-intention'?serviceNames.indexOf('需求意向公开'):location.hash==='#asset-rental'?serviceNames.indexOf('资产租售'):location.hash==='#service-choice'?serviceNames.indexOf('服务智选'):['#electronic-tender','#tender-process'].includes(location.hash)?serviceNames.indexOf('全程电子招投标'):location.hash==='#electronic-competition'?serviceNames.indexOf('电子竞采'):0);
 const productIcons={guarantee:'<path d="M7 3h18v26H7zM11 9h10M11 14h10"/><circle cx="16" cy="22" r="4"/><path d="m14 22 2 2 3-4"/>',certificate:'<path d="M5 4h22v24H5zM10 9h12M10 14h6"/><circle cx="22" cy="22" r="5"/><path d="m19 26-1 5 4-2 4 2-1-5"/>',learning:'<path d="M3 5c5-2 9-2 13 1 4-3 8-3 13-1v22c-5-2-9-2-13 1-4-3-8-3-13-1zM16 6v22M7 11h5M20 11h5M7 16h5M20 16h5"/>',analysis:'<path d="M6 3h14l6 6v20H6zM20 3v7h6M10 14h10M10 19h5"/><circle cx="22" cy="23" r="5"/><path d="m26 27 4 4"/>'};
 const productTabs=document.querySelector('#product-tabs');
-const productConnections = {
- [aiEcosystem.name]: ['电子竞采','agency'],
- '供应商智能展厅': ['资源查询服务','supplier'],
- '亲笔签电子签章': ['资产租售','supplier'],
- '智能商品上架': ['智采商城','supplier'],
- '电子保函': ['全程电子招投标','finance'],
- 'CA数字证书': ['全程电子招投标','agency'],
- '智采学堂': ['评审专家抽取','trainer'],
- '智能招标文件解析': ['全程电子招投标','agency']
-};
 productTabs.innerHTML=smartProducts.map((p,i)=>`<button type="button" id="product-tab-${i}" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-controls="product-panel">${p.name}</button>`).join('');
 function showProduct(index){
- const [service, resource] = productConnections[smartProducts[index].name];
- renderRelated(document.getElementById('product-related'), '配套服务', `service-tab-${serviceNames.indexOf(service)}`, service, resource);
  const panel=document.querySelector('#product-panel');panel.setAttribute('aria-labelledby',`product-tab-${index}`);
  productTabs.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1});
  if(index===0){
   panel.innerHTML=renderAiEcosystem();
   return;
  }
- const p=smartProducts[index];const icon=p.template!==undefined?document.querySelector(`#product-template-${p.template}`).content.querySelector('.mini-icon').innerHTML:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${productIcons[p.icon]}</svg>`;
+ const p=smartProducts[index];
+ if (p.overviewTemplate) {
+  panel.replaceChildren(document.getElementById(p.overviewTemplate).content.cloneNode(true));
+  return;
+ }
+ const icon=p.template!==undefined?document.querySelector(`#product-template-${p.template}`).content.querySelector('.mini-icon').innerHTML:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${productIcons[p.icon]}</svg>`;
  panel.innerHTML=`<div class="product-overview product-${index}"><div class="product-overview-copy"><span class="summary-label">行采家 · 智能化产品</span><h3>${p.name}</h3><p>${p.description}</p><div class="overview-tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="product-symbol" aria-hidden="true"><div class="symbol-orbit"></div><div class="symbol-core">${icon}</div></div></div>`;
 }
 productTabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showProduct(i));tabKeyboard(productTabs,showProduct);showProduct(0);

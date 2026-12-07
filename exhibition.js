@@ -34,24 +34,44 @@
   scheduleLocation();
 
   // Use actual tab anchors so a copied link, a refresh and Back all open the same resource.
-  function openLinkedTab(animate) {
+  function openLinkedTab() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches('#service-tabs [role="tab"], #product-tabs [role="tab"], .sr-tabs [role="tab"]')) return;
-    if (target.matches('[role="tab"]') && target.getAttribute('aria-selected') !== 'true') target.click();
+    if (target.getAttribute('aria-selected') !== 'true') target.click();
     target.focus({preventScroll: true});
-    target.closest('main > section').scrollIntoView({
-      behavior: animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+    target.closest('main > section').scrollIntoView({behavior: 'instant'});
+  }
+  window.addEventListener('hashchange', openLinkedTab);
+  if (location.hash) requestAnimationFrame(openLinkedTab);
+
+  const themeOptions = document.querySelector('.theme-options');
+  const themeButtons = Array.from(themeOptions.querySelectorAll('button'));
+
+  function selectTheme(active) {
+    themeButtons.forEach(button => {
+      const selected = button === active;
+      button.setAttribute('aria-expanded', String(selected));
+      if (selected) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      for (const id of button.getAttribute('aria-controls').split(' ')) {
+        document.getElementById(id).hidden = !selected;
+      }
     });
   }
-  document.querySelector('main').addEventListener('click', event => {
-    const link = event.target.closest('.service-related a');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  themeButtons.forEach(button => button.addEventListener('click', () => selectTheme(button)));
+  themeOptions.addEventListener('keydown', event => {
+    const index = themeButtons.indexOf(event.target);
+    if (index < 0) return;
+    let next = index;
+    if (event.key === 'ArrowUp') next = (index + themeButtons.length - 1) % themeButtons.length;
+    else if (event.key === 'ArrowDown') next = (index + 1) % themeButtons.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = themeButtons.length - 1;
+    else return;
     event.preventDefault();
-    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
-    openLinkedTab(true);
+    selectTheme(themeButtons[next]);
+    themeButtons[next].focus();
   });
-  window.addEventListener('hashchange', () => openLinkedTab(false));
-  if (location.hash) requestAnimationFrame(() => openLinkedTab(false));
 
   if ('IntersectionObserver' in window) {
     const entrance = new IntersectionObserver(entries => {

@@ -199,7 +199,7 @@
   #supply .sr-search { width: 100%; min-height: 40px; }
   #supply .sr-search input { font-size: 16px; }
   #supply .sr-results, #supply .supply-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  #supply .sr-result-heading, #supply .sr-bottom, #supply .sr-connection { flex-wrap: wrap; gap: 8px; }
+  #supply .sr-result-heading, #supply .sr-bottom { flex-wrap: wrap; gap: 8px; }
   #supply .sr-pagination { flex-wrap: wrap; }
   #supply .sr-pagination button { width: 36px; height: 36px; }
   #supply .sr-metrics { grid-template-columns: repeat(auto-fit, minmax(min(76px, 100%), 1fr)); }

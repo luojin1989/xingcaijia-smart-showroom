@@ -52,7 +52,6 @@
       <div class="sr-bottom"><p id="sr-source-note"></p><nav class="sr-pagination" id="sr-pagination" aria-label="供给资源分页"></nav></div>
     </div>
     </div>
-    <div class="sr-connection"><span class="sr-connection-icon">${svg('search')}</span><div><b>从了解资源，到找到伙伴</b><p>查看供给能力与服务经验，按需求寻找合适的合作资源。</p></div><a class="sr-text-link" href="${library}" target="_blank" rel="noopener noreferrer">探索更多采购资源 ${svg('arrow')}</a></div>
   </div>
   <dialog class="sr-dialog" id="sr-detail" aria-labelledby="sr-detail-title"><button class="sr-close" type="button" aria-label="关闭资源详情">×</button><div id="sr-detail-content"></div></dialog>`;
   const $ = selector => root.querySelector(selector);

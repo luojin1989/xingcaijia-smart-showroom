@@ -245,8 +245,7 @@ main :is(a,button,input):focus-visible{outline:2px solid #8b9bad;outline-offset:
 #supply .sr-search input{font-size:12px}
 #supply .sr-search:focus-within{border-color:#a6b1c0;box-shadow:0 0 0 3px #26374707}
 #supply .sr-categories button{font-size:13px}
-#supply :is(.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span,.sr-connection p){font-size:12px;color:#7a8594}
-#supply .sr-connection-icon{background:#f2f5f8;color:#8798aa;border-radius:8px}
+#supply :is(.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span){font-size:12px;color:#7a8594}
 #supply :is(button,a,select):focus-visible{outline-color:#8597ac}
 
 /* 10 — Calm social proof and platform links without altering brand artwork. */
@@ -300,7 +299,7 @@ footer.brand-footer .footer-mission{font-size:12px;color:#8a94a1;margin-top:5px}
 #service-panel .expert-library-copy>p{font-size:14px;line-height:1.85;color:var(--showroom-body)}
 #service-panel .expert-library-contact p span{font-size:12px;color:var(--showroom-muted)}
 #service-panel .demand-policy-links{color:var(--showroom-muted)}
-#supply :is(.sr-company p,.sr-company p span,.sr-metrics dt,.sr-resource-card .sr-metrics dt,.sr-resource-card .sr-metrics dd small,.sr-type-tags span,.sr-result-heading p,.sr-result-heading #sr-data-label,.sr-trainer-label,.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span,.sr-connection p){color:var(--showroom-muted)}
+#supply :is(.sr-company p,.sr-company p span,.sr-metrics dt,.sr-resource-card .sr-metrics dt,.sr-resource-card .sr-metrics dd small,.sr-type-tags span,.sr-result-heading p,.sr-result-heading #sr-data-label,.sr-trainer-label,.sr-bottom>p,.sr-pagination>span,.sr-field-filter>span){color:var(--showroom-muted)}
 #supply .sr-company p{font-size:12px;line-height:1.7}
 #supply .sr-result-heading{font-size:12px}
 #cases #case-panel p,#policies .policy-caption p,#policies .policy-caption>span,#policies .carousel-controls span{color:var(--showroom-muted)}

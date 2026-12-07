@@ -151,15 +151,6 @@
 #supply .sr-empty>svg{height:34px;width:34px;color:#b0bdcc;margin-bottom:18px}
 #supply .sr-empty p{font-size:12px;color:#929ead}
 #supply .sr-empty button{font-size:12px;padding:8px 16px;border:1px solid #e3d1c9;border-radius:5px;color:var(--sr-accent);background:#fff;margin-top:8px}
-#supply .sr-connection{display:flex;align-items:center;gap:14px;margin-top:25px;padding:20px 0 0;border-top:1px solid #e4e8ed}
-#supply .sr-connection-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:#eaf0f5;color:#8396ac}
-#supply .sr-connection-icon svg{width:21px;height:21px}
-#supply .sr-connection b{font-size:13px;font-weight:500;color:#65758a}
-#supply .sr-connection p{font-size:11px;color:#99a4b1;margin:6px 0 0}
-#supply .sr-text-link{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;color:#7c8999}
-#supply .sr-text-link svg{width:18px;height:18px}
-#supply .sr-text-link:hover{color:var(--sr-accent)}
-#supply .sr-connection>a{margin-left:auto}
 #supply .sr-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #supply .sr-dialog{margin:auto;width:720px;max-width:calc(100vw - 48px);max-height:calc(100vh - 60px);background:#fff;border:1px solid #e2e6ec;border-radius:12px;padding:32px;color:var(--sr-ink);box-shadow:0 24px 90px #27354830}
 #supply .sr-dialog::backdrop{background:#202b3d69;backdrop-filter:blur(3px)}
